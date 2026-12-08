@@ -1,0 +1,6 @@
+horizon,full_comparisons,matches,finite_values,full_cache_entries,page_orbits,page_orbit_cache_entries,joint_orbits,joint_orbit_cache_entries,full_action_edges,page_orbit_edges,joint_orbit_edges
+1,730,730,514,730,15,150,11,110,4127,914,680
+2,1095,1095,651,1095,15,225,11,165,6928,1526,1137
+3,1460,1460,758,1460,15,300,11,220,9435,2083,1553
+4,1825,1825,831,1825,15,375,11,275,11580,2561,1909
+5,2190,2190,870,2190,15,450,11,330,13350,2953,2198

@@ -1,0 +1,46 @@
+{
+  "ablation": "unshielded immediate-cost greedy with same available actions",
+  "actions": [
+    "STAY",
+    "CREATE",
+    "RELEASE",
+    "SWAP"
+  ],
+  "candidate": "viability-gated myopic cost, expected to be safe but potentially cost-inferior to robust DP",
+  "certification_truth": "all numerical epsilon charges hypothetical; physical QEC and noisy quantum channel NOT IMPLEMENTED",
+  "coherence": "COH event may not measure quantum address; action must carry whole-address--data certificate, here ideal unitary or assumed bound only",
+  "coherence_assumption": "No path/syndrome information leaks into inaccessible environment; invalid for general CPTP black box",
+  "contribution_status": "UNRESOLVED; inherited DP and viability results are NOT novelty",
+  "current_event_visibility": "event observed BEFORE same-slot action",
+  "decoder_budget_per_step": 1,
+  "error_accounting": "additive assumed per-action half-diamond upper bounds, only if conditional channel and memorylessness assumptions verified",
+  "events": [
+    "IDLE",
+    "CREATE_i",
+    "RELEASE_i",
+    "READ_i",
+    "COH_i_j"
+  ],
+  "future_information": "public envelope of all state-valid events, no future realized trace",
+  "horizon": 3,
+  "id": "QPAGE-H1-UNIFIED-PAGING-ABSTRACT-20261020",
+  "objective": "min worst-case SUM of synthetic migration+post-step residency costs over state-valid event sequences, infinity for missed deadlines",
+  "pages": [
+    0,
+    1,
+    2
+  ],
+  "qec": "abstract tier labels only; no logical syndrome-extraction/decoding cycle or physical code conversion",
+  "qpu": "NOT_AUTHORIZED_NOT_READY; no keys, SDK, remote calls, jobs or spark usage",
+  "research_question": "Online admission, release, placement, eviction, migration and coherent access for heterogeneous quantum memory under causal and certificate gates",
+  "risk_budget_units": 4,
+  "state": "injective positions for active logical pages, -1 means absent, plus remaining channel-error-budget units",
+  "status": "FINITE_MODEL_REFERENCE_ONLY_NOVELTY_UNRESOLVED",
+  "strongest_baseline": "exact robust Bellman DP with same states/actions/envelope/certificate gates",
+  "tier_model": [
+    "FAST",
+    "FAST",
+    "PROTECTED",
+    "COLD"
+  ]
+}

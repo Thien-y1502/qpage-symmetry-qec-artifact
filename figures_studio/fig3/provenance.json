@@ -1,0 +1,28 @@
+{
+  "stem": "fig3",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:40:22.325857+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig3.pdf",
+      "sha256": "fe014ccfae386d3a281fa1687da11ea6374bfc6301be334bc28b52a7e59e1de4"
+    },
+    "svg": {
+      "file": "fig3.svg",
+      "sha256": "01ebe7f7da3066a9de446355300a28f2ad8f9d444fbc3992c53619c89100d411"
+    },
+    "png": {
+      "file": "fig3.png",
+      "sha256": "d469704082f529cdbf43fbbc2f7f2a47f165b0ff939c7422f4e99625c76c11ea"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "43ef5e66736a7688ed2df09589700f7bff70480d369280893fad5ae564175145"
+    }
+  ],
+  "notes": "Combinatorial state compression and CPU solve-time scaling N=3..12."
+}

@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig4",
+  "title": "Protection-blind negative control Bellman mismatches",
+  "palette": "Okabe-Ito",
+  "source_sha256": "2dd46d329826c5975c4c120469b8430dfe48cf4ebb5390de0d3434c40705e339",
+  "upstream_sources": {
+    "blind_horizon_mismatches.csv": "d413f2da3ed20836fd6a0c4fbd3d10ff3d9026fe9d48bf18fd32a56eb8c9ac1b",
+    "heterogeneous_exactness.csv": "ff559c7069260819f3583d95c02fbdabd734e877ada4eeac9ed1a407b44ba71f"
+  }
+}

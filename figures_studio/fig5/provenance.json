@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:34:33.915611+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "290ddda9556843af69099a9fb6187c84c07189a90ac153db11ca5c8ca73ed1dd"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "511c3da48fa41082f14a0945df69ebe017c705eacb34f5570be091544c67e848"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "75e66195169d55602b062ea2e62e7720f51378e12e3f99c72f82ae499c6f4249"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "0416bf5c585a03ea4f72b34915954b202936c32032abc66ea72a65399e4cdb2b"
+    }
+  ],
+  "notes": "QEC noise regime trade-offs and FC/PC Cold-tier viability unlock."
+}

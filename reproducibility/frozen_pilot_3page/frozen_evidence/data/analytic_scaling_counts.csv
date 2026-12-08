@@ -1,0 +1,5 @@
+pages,tier_capacities,physical_slots,labeled_partial_injections,occupation_orbits_under_full_within_tier_exchangeability,computed_not_benchmarked
+3,"(2, 1, 1)",4,73,11,True
+5,"(2, 2, 1)",5,1546,18,True
+6,"(3, 2, 1)",6,13327,24,True
+10,"(4, 2, 2)",8,12975561,45,True

@@ -1,0 +1,299 @@
+[
+  {
+    "key": "maidens18",
+    "authors": "J. Maidens, A. Barrau, S. Bonnabel, and M. Arcak",
+    "title": "Symmetry reduction for dynamic programming",
+    "venue": "Automatica 97, pp. 367--375",
+    "year": 2018,
+    "doi": "10.1016/j.automatica.2018.08.024",
+    "role": "Classical DP group reduction"
+  },
+  {
+    "key": "lalire06",
+    "authors": "M. Lalire",
+    "title": "Relations among quantum processes: Bisimilarity and congruence",
+    "venue": "Mathematical Structures in Computer Science 16, pp. 407--428",
+    "year": 2006,
+    "doi": "10.1017/S096012950600524X",
+    "role": "Quantum process equivalence"
+  },
+  {
+    "key": "oi03",
+    "authors": "D. K. L. Oi",
+    "title": "Interference of quantum channels",
+    "venue": "Physical Review Letters 91, 067902",
+    "year": 2003,
+    "doi": "10.1103/PhysRevLett.91.067902",
+    "role": "Environment and channel coherence"
+  },
+  {
+    "key": "abbott20",
+    "authors": "A. A. Abbott, J. Wechs, D. Horsman, M. Mhalla, and C. Branciard",
+    "title": "Communication through coherent control of quantum channels",
+    "venue": "Quantum 4, 333",
+    "year": 2020,
+    "doi": "10.22331/q-2020-09-24-333",
+    "role": "Coherent channel control"
+  },
+  {
+    "key": "nc10",
+    "authors": "M. A. Nielsen and I. L. Chuang",
+    "title": "Quantum Computation and Quantum Information, 10th Anniversary Edition",
+    "venue": "Cambridge University Press",
+    "year": 2010,
+    "doi": "",
+    "role": "Quantum information foundations"
+  },
+  {
+    "key": "wootters82",
+    "authors": "W. K. Wootters and W. H. Zurek",
+    "title": "A single quantum cannot be cloned",
+    "venue": "Nature 299, pp. 802--803",
+    "year": 1982,
+    "doi": "10.1038/299802a0",
+    "role": "No-cloning context"
+  },
+  {
+    "key": "naturememory24",
+    "authors": "S. Bravyi et al.",
+    "title": "High-threshold and low-overhead fault-tolerant quantum memory",
+    "venue": "Nature 627, pp. 778--782",
+    "year": 2024,
+    "doi": "10.1038/s41586-024-07107-7",
+    "role": "Logical memory architectures"
+  },
+  {
+    "key": "delledonne25",
+    "authors": "C. Delle Donne et al.",
+    "title": "An operating system for executing applications on quantum network nodes",
+    "venue": "Nature 639, pp. 321--328",
+    "year": 2025,
+    "doi": "10.1038/s41586-025-08704-w",
+    "role": "Quantum systems OS"
+  },
+  {
+    "key": "hetec25",
+    "authors": "S. A. Stein et al.",
+    "title": "HetEC: Architectures for heterogeneous quantum error correction codes",
+    "venue": "Proceedings of ASPLOS 2025, pp. 515--528",
+    "year": 2025,
+    "doi": "10.1145/3676641.3716001",
+    "role": "Heterogeneous QEC architecture"
+  },
+  {
+    "key": "qos25",
+    "authors": "E. Giortamis, F. Romao, N. Tornow, and P. Bhatotia",
+    "title": "QOS: Quantum operating system",
+    "venue": "Proceedings of OSDI 2025, pp. 429--447",
+    "year": 2025,
+    "doi": "",
+    "role": "Quantum OS scheduling"
+  },
+  {
+    "key": "qram25",
+    "authors": "S. Jaques and A. G. Rattew",
+    "title": "QRAM: A survey and critique",
+    "venue": "Quantum 9, 1922",
+    "year": 2025,
+    "doi": "10.22331/q-2025-12-02-1922",
+    "role": "Coherent access critique"
+  },
+  {
+    "key": "pattison25",
+    "authors": "C. A. Pattison, A. Krishna, and J. Preskill",
+    "title": "Hierarchical memories: Simulating quantum LDPC codes with local gates",
+    "venue": "Quantum 9, 1728",
+    "year": 2025,
+    "doi": "10.22331/q-2025-05-05-1728",
+    "role": "Hierarchical quantum storage"
+  },
+  {
+    "key": "saldi25",
+    "authors": "N. Saldi, S. Sanjari, and S. Yuksel",
+    "title": "Quantum Markov decision processes: General theory, approximations, and classes of policies",
+    "venue": "SIAM Journal on Control and Optimization 63, pp. 1156--1183",
+    "year": 2025,
+    "doi": "10.1137/24M1643864",
+    "role": "Quantum control distinction"
+  },
+  {
+    "key": "google25",
+    "authors": "Google Quantum AI and Collaborators",
+    "title": "Quantum error correction below the surface code threshold",
+    "venue": "Nature 638, pp. 920--926",
+    "year": 2025,
+    "doi": "10.1038/s41586-024-08449-y",
+    "role": "Physical logical memory benchmark"
+  },
+  {
+    "key": "clustering25",
+    "authors": "A. B. Ziad et al.",
+    "title": "Local clustering decoder as a fast and adaptive hardware decoder for the surface code",
+    "venue": "Nature Communications 16, 11048",
+    "year": 2025,
+    "doi": "10.1038/s41467-025-66773-x",
+    "role": "Decoder latency resource context"
+  },
+  {
+    "key": "tuanpaging25",
+    "authors": "N. M. Tuan, C. V. Van, and N. H. Son",
+    "title": "A practical evaluation of paging algorithm smoothness: Trade-offs between competitiveness and stability",
+    "venue": "Proceedings of CCIOT 2025, pp. 53--60",
+    "year": 2025,
+    "doi": "10.1145/3785520.3785528",
+    "role": "Authors classical paging"
+  },
+  {
+    "key": "tuanpyswarms25",
+    "authors": "C. V. Van and N. M. Tuan",
+    "title": "Optimizing detection tasks with PySwarms: Applications of paging algorithms",
+    "venue": "Proceedings of CCIOT 2025, pp. 70--74",
+    "year": 2025,
+    "doi": "10.1145/3785520.3785530",
+    "role": "Authors paging-inspired optimization"
+  },
+  {
+    "key": "tuanSG26",
+    "authors": "N. M. Tuan, P. Meesad, B. P. Hung, and M. Maliyaem",
+    "title": "SLOT-GUARD-LRU: A smoothing-aware page replacement policy for heterogeneous slot-based caches",
+    "venue": "Proceedings of IC2IT 2026, Springer",
+    "year": 2026,
+    "doi": "10.1007/978-3-032-28048-0_9",
+    "role": "Authors heterogeneous cache context"
+  },
+  {
+    "key": "kim26",
+    "authors": "D. Kim, J. Seo, Y. Kim, and Y. Han",
+    "title": "Constraint-optimal driven allocation for scalable quantum error correction decoder scheduling",
+    "venue": "Physical Review A 113, 042459",
+    "year": 2026,
+    "doi": "10.1103/1zc1-wpjp",
+    "role": "Decoder allocation"
+  },
+  {
+    "key": "li26",
+    "authors": "Z. Li et al.",
+    "title": "A cascaded random access quantum memory",
+    "venue": "Nature Physics",
+    "year": 2026,
+    "doi": "10.1038/s41567-026-03418-w",
+    "role": "Physical quantum memory"
+  },
+  {
+    "key": "shen26",
+    "authors": "F. Shen et al.",
+    "title": "A bucket-brigade quantum random access memory",
+    "venue": "Nature Physics",
+    "year": 2026,
+    "doi": "10.1038/s41567-026-03218-2",
+    "role": "Addressed quantum memory"
+  },
+  {
+    "key": "bluvstein26",
+    "authors": "D. Bluvstein et al.",
+    "title": "A fault-tolerant neutral-atom architecture for universal quantum computation",
+    "venue": "Nature 649, pp. 39--46",
+    "year": 2026,
+    "doi": "10.1038/s41586-025-09848-5",
+    "role": "Hardware-validated QEC architecture"
+  },
+  {
+    "key": "butt26",
+    "authors": "F. Butt et al.",
+    "title": "Demonstration of measurement-free universal logical quantum computation",
+    "venue": "Nature Communications 17, 995",
+    "year": 2026,
+    "doi": "10.1038/s41467-026-68533-x",
+    "role": "Measurement-free coherent logical computation"
+  },
+  {
+    "key": "zhang26",
+    "authors": "B. Zhang et al.",
+    "title": "Logical qubits with erasure conversion using metastable neutral atoms",
+    "venue": "Nature Physics 22, pp. 910--916",
+    "year": 2026,
+    "doi": "10.1038/s41567-026-03309-0",
+    "role": "Erasure and logical state transfer"
+  },
+  {
+    "key": "lee26",
+    "authors": "C. Lee, T. Hur, and D. K. Park",
+    "title": "Scalable neural decoders for practical real-time quantum error correction",
+    "venue": "npj Quantum Information",
+    "year": 2026,
+    "doi": "10.1038/s41534-026-01403-y",
+    "role": "QEC decoder engineering"
+  },
+  {
+    "key": "paletta26",
+    "authors": "L. Paletta, A. Leverrier, M. Mirrahimi, and C. Vuillot",
+    "title": "High-performance local decoders for defect matching in 1D",
+    "venue": "npj Quantum Information 12, 136",
+    "year": 2026,
+    "doi": "10.1038/s41534-026-01213-2",
+    "role": "Repetition syndrome decoding"
+  },
+  {
+    "key": "yang26",
+    "authors": "Y. Yang, G. Zhang, and Y. Li",
+    "title": "Planar fault-tolerant logical measurements with low qubit overhead",
+    "venue": "npj Quantum Information",
+    "year": 2026,
+    "doi": "10.1038/s41534-026-01310-2",
+    "role": "Planar logical operations"
+  },
+  {
+    "key": "koukou26",
+    "authors": "N. Koukoulekidis et al.",
+    "title": "A framework of partial error correction for intermediate-scale quantum computers",
+    "venue": "npj Quantum Information",
+    "year": 2026,
+    "doi": "10.1038/s41534-026-01301-3",
+    "role": "Partial QEC architectures"
+  },
+  {
+    "key": "natrealtime26",
+    "authors": "L. Caune et al.",
+    "title": "Demonstrating real-time and low-latency quantum error correction with superconducting qubits",
+    "venue": "Nature Communications",
+    "year": 2026,
+    "doi": "10.1038/s41467-026-73331-6",
+    "role": "Physical feedback and latency"
+  },
+  {
+    "key": "controllerdecoder26",
+    "authors": "Y. Kurman, L. Ella, N. Halay, O. Wertheim, and Y. Cohen",
+    "title": "Controller-decoder system requirements derived by implementing Shor's algorithm with surface code",
+    "venue": "Quantum",
+    "year": 2026,
+    "doi": "10.22331/q-2026-07-22-2170",
+    "role": "QEC controller budgets"
+  },
+  {
+    "key": "qpanda26",
+    "authors": "T.-R. Zou et al.",
+    "title": "QPanda 3.0: A scalable and high performance compilation framework for large scale quantum programs",
+    "venue": "Quantum Review Letters 2, pp. 172--184",
+    "year": 2026,
+    "doi": "10.1016/j.qrl.2026.08.001",
+    "role": "Classical QPU compilation overhead"
+  },
+  {
+    "key": "rlcontrol26",
+    "authors": "V. Sivak et al.",
+    "title": "Reinforcement learning control of quantum error correction",
+    "venue": "Nature 655, pp. 879--884",
+    "year": 2026,
+    "doi": "10.1038/s41586-026-10759-2",
+    "role": "Adaptive QEC control"
+  },
+  {
+    "key": "alphasyndrome26",
+    "authors": "Y. Liu et al.",
+    "title": "AlphaSyndrome: Tackling the syndrome measurement circuit scheduling problem for QEC codes",
+    "venue": "Proceedings of ASPLOS 2026",
+    "year": 2026,
+    "doi": "",
+    "role": "QEC schedule synthesis"
+  }
+]

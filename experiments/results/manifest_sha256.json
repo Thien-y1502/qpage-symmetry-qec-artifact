@@ -1,0 +1,18 @@
+{
+  "files": {
+    "blind_horizon_mismatches.csv": "d413f2da3ed20836fd6a0c4fbd3d10ff3d9026fe9d48bf18fd32a56eb8c9ac1b",
+    "circuit_workload_summary.json": "93f399074d0f3b5d4b67a8d46089524e01070430c3e6f849a07e981e626f7984",
+    "circuit_workload_traces.csv": "ade88e35c3fb7b7be9005f0f045b2f1d832de62291f1b8cc458a64133e39cba3",
+    "qec_calibration.csv": "15f59ed74427cf7cb1274cb4dd694b1f476c89fe6956f0c523e1fdcd72e77520",
+    "qec_regime_transitions.csv": "0416bf5c585a03ea4f72b34915954b202936c32032abc66ea72a65399e4cdb2b",
+    "scalable_exactness.csv": "6b18faccae74cd077a8c4963ad9402fe7fc0fa6329d7cb0b0195ad896a5ba8b9",
+    "scaling_benchmark.csv": "52b7d918974c90cdc4474bddcc624d6c54816ee036e9f03205dd4801fc515c34",
+    "viability_saturation.csv": "544a8806b4fe00de85b6fe26ad2d3fae0d9082269b733c1d86f6c1ad748b2771"
+  },
+  "numpy_version": "2.2.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "pymatching_version": "2.4.0",
+  "python_version": "3.12.10",
+  "stim_version": "1.16.0",
+  "total_runtime_seconds": 7.771
+}

@@ -1,0 +1,9 @@
+{
+  "figure_id": "fig5",
+  "title": "QEC noise regime trade-offs and FC/PC transition unlock",
+  "palette": "Okabe-Ito",
+  "source_sha256": "0416bf5c585a03ea4f72b34915954b202936c32032abc66ea72a65399e4cdb2b",
+  "upstream_sources": {
+    "qec_regime_transitions.csv": "0416bf5c585a03ea4f72b34915954b202936c32032abc66ea72a65399e4cdb2b"
+  }
+}

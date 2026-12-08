@@ -1,0 +1,213 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+
+% Okabe-Ito colorblind-safe publication palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiPurpleBg}{HTML}{FAF1F6}
+\definecolor{oiGold}{HTML}{B87D00}
+\definecolor{oiGoldBg}{HTML}{FDF8EA}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.8}{11.5}\selectfont\bfseries #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.5}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.15pt, rounded corners=3pt},
+  darr/.style={<->, line width=1.15pt, rounded corners=3pt},
+  lblpill/.style={
+    font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
+    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+  },
+  box/.style={
+    draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
+    inner sep=6.5pt, align=center
+  },
+  hdr/.style={
+    font=\rmfamily\fontsize{10.2}{12}\selectfont\bfseries, anchor=west
+  },
+  layerframe/.style={
+    draw=#1, fill=#1Bg!42!white, line width=1.15pt, dashed, rounded corners=5pt,
+    inner sep=10pt
+  }
+]
+
+% =====================================================================
+% LAYER 1 (LEFT COLUMN): QEC & DECODER GATE -- uniform width 5.35cm
+% =====================================================================
+\node[box=oiBlue, text width=5.05cm, minimum height=1.78cm] (fast) at (0, 0) {
+  \btitle{Fast Compute Zone ($d_1 = 3$)}\\[3pt]
+  $17$ phys.\ qubits/page \textbar\ $p_L = 2.12\times 10^{-3}$/cyc\\
+  MWPM: $0.92\,\mu\mathrm{s}$/shot;\; \textsc{read}/\textsc{coh}
+};
+
+\node[box=oiGreen, text width=5.05cm, minimum height=1.78cm, below=0.82cm of fast] (prot) {
+  \btitle{Protected Memory ($d_2 \in \{5, 7\}$)}\\[3pt]
+  $49$ or $97$ qubits \textbar\ $p_L \in \{6.66,\,2.01\}\times 10^{-4}$\\
+  MWPM: $6.57$ or $17.12\,\mu\mathrm{s}$/shot
+};
+
+\node[box=oiPurple, text width=5.05cm, minimum height=1.78cm, below=0.82cm of prot] (cold) {
+  \btitle{Cold Archival Storage}\\[3pt]
+  Low active footprint ($\mathrm{res} \ge 0.25$)\\
+  Code-switch $+$ teleport recall
+};
+
+\node[box=oiGold, text width=5.05cm, minimum height=1.82cm, below=0.82cm of cold] (gate) {
+  \btitle{Decoder Gate ($D_{\max} \in \{1, 2\}$)}\\[3pt]
+  \textsc{ff}: $0$ ch, $u=0$ \textbar\ \textsc{fp}: $1$ ch, $u=1$\\
+  \textsc{pc}: $1$ ch ($D_{\max}=2$) \textbar\ \textsc{fc}: $2$ ch, $u=2$
+};
+
+% Layer 1 internal straight vertical arrows
+\draw[darr, oiBlue] (fast.south) -- (prot.north)
+  node[midway, lblpill, text=oiBlue] {\textsc{fp} ($1$ ch)};
+
+\draw[darr, oiPurple] (prot.south) -- (cold.north)
+  node[midway, lblpill, text=oiPurple] {\textsc{pc} ($D_{\max}=2$)};
+
+% Strict orthogonal right-side bypass bus for FC (2 ch): HORIZ -> VERT -> HORIZ
+\coordinate (fcBus) at ($(fast.east) + (0.78cm, 0)$);
+\draw[darr, oiOrange, dashed, line width=1.15pt]
+  (fast.east) -- (fcBus) |- (cold.east);
+\node[lblpill, text=oiOrange, draw=oiOrange!55, line width=0.6pt]
+  at ($(fcBus |- prot.center)$) {\textsc{fc}\\($2$ ch)};
+
+% Layer 1 title & background frame
+\node[hdr, text=oiBlue] (L1title) at ($(fast.north west) + (0, 0.48cm)$)
+  {Layer 1: QEC Hierarchy \& Decoder Gate};
+\begin{scope}[on background layer]
+  \coordinate (L1NE) at ($(fcBus) + (0.58cm, 0.72cm)$);
+  \coordinate (L1SW) at ($(gate.south west) + (-0.25cm, -0.25cm)$);
+  \node[layerframe=oiBlue, fit=(L1title)(fast)(prot)(cold)(gate)(L1NE)(L1SW)] (L1box) {};
+\end{scope}
+
+% =====================================================================
+% LAYER 2 (TOP RIGHT): SYMMETRY QUOTIENT
+% =====================================================================
+\coordinate (Rleft) at ($(L1box.east) + (1.15cm, 0)$);
+
+\node[box=oiSlate, text width=3.65cm, minimum height=3.10cm, anchor=north west] (xspace)
+  at ($(Rleft |- fast.north) + (0.28cm, -0.22cm)$) {
+  \btitle{Labeled Space $X$}\\[5pt]
+  Partial injections $N \to M$\\
+  State $x = (\ell, b)$\\[5pt]
+  $N = 6$: $13{,}327$ states\\
+  $N = 12$: $5.33\times 10^{10}$
+};
+
+% Strict orthogonal T-fork bus between xspace and the two quotient cards
+\coordinate (qForkX) at ($(xspace.east) + (0.65cm, 0)$);
+
+\node[box=oiOrange, text width=7.90cm, minimum height=1.60cm, anchor=north west] (blind)
+  at ($(qForkX |- fast.north) + (0.60cm, 0)$) {
+  \btitle{Protection-Blind Control (Invalid Aggregation)}\\[3pt]
+  Merges $H$ and $L$ classes into $(n_F, n_P, n_C) \implies$ breaks cost equivariance\\
+  Counterexample: $V_{\mathrm{full}} = 6.00 \neq V_{\mathrm{blind}} = 4.45$;\; $10{,}186$ errors ($N=6$)
+};
+
+\node[box=oiGreen, text width=7.90cm, minimum height=1.72cm, below=0.42cm of blind] (quot) {
+  \btitle{Lawful Typed Quotient $X / G'$ (Exact Reduction)}\\[3pt]
+  $G' = S_{N_H} \times S_{N_L} \times \prod_r S_{m_r}$;\; key $\bigl((h_F,h_P,h_C),\,(l_F,l_P,l_C)\bigr)$\\
+  $N=6$: $69$ orbits ($502.8\times$ speedup) \textbar\ $N=12$: $424$ orbits ($459.3\,\mathrm{ms}$)
+};
+
+% STRICT --| ORTHOGONAL T-BUS (ZERO diagonals!)
+\draw[line width=1.15pt, oiSlate] (xspace.east) -- (qForkX);
+\draw[oarr, oiOrange] (qForkX) |- (blind.west);
+\draw[oarr, oiGreen]  (qForkX) |- (quot.west);
+
+\node[hdr, text=oiGreen] (L2title) at ($(xspace.north west |- L1title.base)$)
+  {Layer 2: Symmetry Quotient (Protection-Blind vs.\ Lawful Typed $G'$)};
+\begin{scope}[on background layer]
+  \node[layerframe=oiGreen, fit=(L2title)(xspace)(blind)(quot)] (L2box) {};
+\end{scope}
+
+% =====================================================================
+% LAYER 3 (BOTTOM RIGHT): CAUSAL MINIMAX BELLMAN SOLVER & LIFTING
+% Aligned flush horizontally with L2box.west and L2box.east AND bottom flush with L1box.south!
+% =====================================================================
+\coordinate (L3topY) at ($(L2box.south) + (0, -1.05cm)$);
+
+% Three equal-height cards spanning exact inner width of L2box (3.40 + 4.15 + 3.85 + gaps)
+\node[box=oiBlue, text width=3.52cm, minimum height=2.25cm, anchor=north west] (ev)
+  at ($(xspace.west |- L3topY) + (0, -0.78cm)$) {
+  \btitle{Public Event $e_t$}\\[4pt]
+  Observed first: $e_t \in E(\ell_t)$\\
+  \textsc{idle}, \textsc{create},\\
+  \textsc{release}, \textsc{read}, \textsc{coh}
+};
+
+\node[box=oiPurple, text width=4.15cm, minimum height=2.25cm, right=0.46cm of ev] (dp) {
+  \btitle{Quotient Bellman DP}\\[4pt]
+  $V_t(q,b) = \max_{[e]}\min_a$\\
+  $\bigl[c + V_{t+1}(\pi(T),\, b - u_{\mathrm{err}})\bigr]$\\
+  Exact parity ($N = 3\dots 6$)
+};
+
+% Flush right card aligned cleanly to quot.east (exact same 2.25cm height!)
+\path let \p1=(dp.east), \p2=(quot.east), \n1={\x2-\x1-0.46cm-13pt} in
+  node[box=oiGreen, text width=\n1, minimum height=2.25cm, anchor=west] (lift)
+  at ($(dp.east) + (0.46cm, 0)$) {
+  \btitle{Action Lifting \& Shield}\\[4pt]
+  Evaluates labeled $A(x,e)$\\
+  Rejects $\infty$ continuations\\
+  $781/781$ viable histories
+};
+
+% Verification boundary footer spanning exact flush width from ev.west to lift.east
+\path let \p1=(ev.west), \p2=(lift.east), \n1={\x2-\x1-13pt} in
+  node[box=oiSlate, text width=\n1, minimum height=1.28cm, anchor=north west] (cert)
+  at ($(ev.south west) + (0, -0.48cm)$) {
+  \btitle{Verification \& Physical Certification Boundary}\\[2.5pt]
+  Exact classical metadata equivalence verified ($0.0$ max diff); physical logical fidelity remains\\
+  governed by Stim/PyMatching budget $b\,\varepsilon_0(p)$ and independent diamond-norm certification.
+};
+
+% Internal straight horizontal arrows inside Layer 3
+\draw[oarr, oiPurple] (ev.east) -- (dp.west);
+\draw[oarr, oiGreen]  (dp.east) -- (lift.west);
+
+% Layer 3 header placed neatly on the LEFT (above ev) so right/center entry channel is 100% CLEAR!
+\node[hdr, text=oiPurple] (L3title) at ($(ev.north west) + (0, 0.44cm)$)
+  {Layer 3: Causal Minimax Bellman Solver};
+\begin{scope}[on background layer]
+  \node[layerframe=oiPurple, fit=(L3title)(ev)(dp)(lift)(cert)] (L3box) {};
+\end{scope}
+
+% =====================================================================
+% CROSS-LAYER STRICT ORTHOGONAL CONNECTORS (100% CLEAR OF ALL TITLES!)
+% =====================================================================
+% 1. Layer 2 (quot) -> Layer 3 (dp): drops vertically from right of L3title cleanly into dp.north!
+\coordinate (dpEntryX) at ($(dp.north) + (1.35cm, 0)$);
+\coordinate (midGapY)  at ($(L2box.south)!0.50!(L3box.north)$);
+\draw[oarr, oiGreen, line width=1.25pt]
+  (quot.south -| dpEntryX) -- (dpEntryX);
+\node[lblpill, text=oiGreen, draw=oiGreen!75, line width=0.7pt]
+  at (midGapY -| dpEntryX) {Exact orbit table $\pi(X)$};
+
+% 2. Layer 1 (Decoder Gate) -> Layer 3 (Public Event e_t):
+%    STRICT --| ORTHOGONAL (HORIZ right -> VERT up in clean gutter -> HORIZ into ev.west)
+\coordinate (gutterX) at ($(L1box.east)!0.50!(L3box.west)$);
+\draw[oarr, oiGold, line width=1.25pt]
+  (gate.east) -- (gutterX |- gate.east) |- (ev.west);
+\node[lblpill, text=oiGold, draw=oiGold!75, line width=0.7pt]
+  at ($(gutterX |- gate.east)!0.52!(gutterX |- ev.west)$) {$u_{\mathrm{err}},\, D_{\max}$};
+
+\end{tikzpicture}
+\end{document}

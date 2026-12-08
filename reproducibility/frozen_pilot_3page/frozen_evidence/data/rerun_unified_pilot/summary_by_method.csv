@@ -1,0 +1,4 @@
+method,n_trace,n_success,n_failure,n_inapplicable,success_rate,mean_cost_cond_success,max_cost_cond_success
+exact_dp,781,781,0,0,1.0,24.340781,30.0
+shield,781,781,0,0,1.0,24.340781,30.0
+greedy,781,772,9,0,0.9884763124199744,24.195855,30.0

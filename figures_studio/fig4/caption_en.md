@@ -1,0 +1,1 @@
+Protection-blind negative control Bellman mismatches across page counts and planning horizons. Panel (a) reports mismatch counts under the QEC-calibrated two-class model for N in {3, 4, 5} and H in {1, 2, 3, 4}. Panel (b) compares protection-blind failures (343 total) against zero typed-quotient errors in the preserved three-page pilot across H=1..4.

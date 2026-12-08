@@ -1,0 +1,8 @@
+{
+  "main_contribution": "ONLINE_PAGING_UNIFIED_NOT_CCLM_SEPARATE",
+  "novelty": "UNRESOLVED",
+  "physical_qec": "NOT_TESTED",
+  "qpu": "NO_GO",
+  "reason": "No physical-code conversion, validated channel certificate, or algorithmic advantage over exact DP established",
+  "software_gate": "PASS_FINITE_MODEL"
+}

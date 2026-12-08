@@ -1,0 +1,8 @@
+n_pages,tier_caps,n_slots,horizon,regime,labeled_placements,typed_orbits,blind_orbits,compression_ratio,full_dp_executed,full_median_ms,full_edges,typed_median_ms,typed_q1_ms,typed_q3_ms,typed_edges,speedup_full_over_typed
+3,"(2, 1, 1)",4,2,exact_verification,73,25,11,2.92,True,11.35,6603.0,8.394,8.268,8.689,1886,1.35
+4,"(2, 1, 1)",4,2,exact_verification,209,31,12,6.74,True,38.823,19424.0,6.132,5.846,6.134,2318,6.33
+5,"(2, 2, 1)",5,2,exact_verification,1546,50,18,30.92,True,729.967,187247.0,14.042,12.103,23.139,4161,51.99
+6,"(3, 2, 1)",6,2,exact_verification,13327,69,24,193.14,True,11961.968,2927279.0,23.791,23.327,39.491,7600,502.79
+8,"(3, 3, 2)",8,2,large_scale_quotient,1441729,151,48,9547.87,False,,,99.333,91.515,105.08,16048,
+10,"(4, 3, 3)",10,2,large_scale_quotient,234662231,263,80,892251.83,False,,,196.117,191.488,238.949,30626,
+12,"(4, 4, 4)",12,2,large_scale_quotient,53334454417,424,125,125788807.59,False,,,459.269,343.657,498.373,49312,

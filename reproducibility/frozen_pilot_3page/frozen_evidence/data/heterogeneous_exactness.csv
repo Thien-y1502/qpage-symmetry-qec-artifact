@@ -1,0 +1,5 @@
+horizon,comparisons,exact_matches,full_states,valid_class_orbits,naive_untyped_orbits,full_cache,class_cache,full_edges,class_edges,unsafe_untyped_mismatches
+1,730,730,73,25,11,730,250,4085,1410,42
+2,1095,1095,73,25,11,1095,375,6603,2268,77
+3,1460,1460,73,25,11,1460,500,8525,2946,108
+4,1825,1825,73,25,11,1825,625,10005,3465,116

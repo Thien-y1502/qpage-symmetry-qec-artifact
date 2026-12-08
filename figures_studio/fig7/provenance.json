@@ -1,0 +1,28 @@
+{
+  "stem": "fig7",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:38:24.835093+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig7.pdf",
+      "sha256": "3b3fa940a52635c5b042f3bd1e9938baaa38f9fbcff70be0c2d404c99cfbb49b"
+    },
+    "svg": {
+      "file": "fig7.svg",
+      "sha256": "a5406dc297c4fab539f4e7769b08f1815ead2b6ac320d38ed59faddb5b58dd51"
+    },
+    "png": {
+      "file": "fig7.png",
+      "sha256": "f24914ffe01ab04c7842ab3ea641b9d104b066378027befbba84e24f12280c3b"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "ade88e35c3fb7b7be9005f0f045b2f1d832de62291f1b8cc458a64133e39cba3"
+    }
+  ],
+  "notes": "Stim-backed QFT, QAOA, and Magic-State Distillation circuit workload traces N=6..12."
+}

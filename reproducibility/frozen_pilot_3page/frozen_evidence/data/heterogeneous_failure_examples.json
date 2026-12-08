@@ -1,0 +1,50 @@
+[
+  {
+    "horizon": 1,
+    "t": 0,
+    "state": [
+      -1,
+      -1,
+      0
+    ],
+    "budget": 0,
+    "full_value": 6.0,
+    "naive_quotient_value": 4.45
+  },
+  {
+    "horizon": 2,
+    "t": 0,
+    "state": [
+      -1,
+      -1,
+      -1
+    ],
+    "budget": 0,
+    "full_value": 10.2,
+    "naive_quotient_value": 8.65
+  },
+  {
+    "horizon": 3,
+    "t": 0,
+    "state": [
+      -1,
+      -1,
+      -1
+    ],
+    "budget": 0,
+    "full_value": 22.4,
+    "naive_quotient_value": 20.85
+  },
+  {
+    "horizon": 4,
+    "t": 0,
+    "state": [
+      -1,
+      -1,
+      0
+    ],
+    "budget": 4,
+    "full_value": 36.8,
+    "naive_quotient_value": 36.0
+  }
+]

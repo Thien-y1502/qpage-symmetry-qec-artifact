@@ -1,0 +1,8 @@
+{
+  "backend_hardware_observed": false,
+  "checkpoint_status": "NEW_EXECUTED",
+  "credentials_read": false,
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "qpu_jobs_submitted": 0,
+  "runtime": "Python 3.13.5"
+}

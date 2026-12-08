@@ -1,0 +1,11 @@
+{
+  "checkpoint": "NEW_EXECUTED",
+  "n_traces": 781,
+  "n_states": 73,
+  "oracle_checks": 28,
+  "initial_winning": true,
+  "initial_cost": 30.0,
+  "policy_divergence_n": 0,
+  "files": 11,
+  "root": "/mnt/data/qpage_h1_research_rescue/data/rerun_unified_pilot"
+}

@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig6",
+  "title": "Lifecycle viability parity and decoder-capacity saturation",
+  "palette": "Okabe-Ito",
+  "source_sha256": "353073f68610e3a52bfb841ab2d47a6edb6cb466c824eac2ebd3e92a8de3c515",
+  "upstream_sources": {
+    "summary_by_method.csv": "81c4c0c498248ef3ae732e7dcd9a8b7040fe0bb2226d67837cbe4f0a945ce9a2",
+    "viability_saturation.csv": "544a8806b4fe00de85b6fe26ad2d3fae0d9082269b733c1d86f6c1ad748b2771"
+  }
+}

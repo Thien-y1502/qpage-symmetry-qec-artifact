@@ -1,0 +1,9 @@
+{
+  "figure_id": "fig1",
+  "title": "Three-layer QEC-to-quotient logical quantum paging architecture",
+  "palette": "Okabe-Ito",
+  "source_sha256": "f60e0140c420f33e4856bc1095b2209f7196283889b02b5d6567b1a9742e7c25",
+  "upstream_sources": {
+    "stim_qec_calibration.csv": "D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\09_J43_QPAGE_Symmetry\\experiments\\results\\qec_calibration.csv"
+  }
+}

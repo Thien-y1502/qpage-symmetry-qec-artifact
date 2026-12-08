@@ -1,0 +1,9 @@
+{
+  "figure_id": "fig3",
+  "title": "Combinatorial compression and CPU Bellman solve-time scaling",
+  "palette": "Okabe-Ito",
+  "source_sha256": "43ef5e66736a7688ed2df09589700f7bff70480d369280893fad5ae564175145",
+  "upstream_sources": {
+    "scaling_benchmark.csv": "52b7d918974c90cdc4474bddcc624d6c54816ee036e9f03205dd4801fc515c34"
+  }
+}

@@ -1,0 +1,5 @@
+n_pages,tier_caps,n_slots,horizon,max_error,labeled_placements,typed_orbits,blind_orbits,state_compression_ratio,total_comparisons,typed_exact_matches,finite_entries,max_abs_diff,blind_mismatches,blind_mismatch_pct
+3,"(2, 1, 1)",4,2,4,73,25,11,2.92,1095,1095,609,0.0,156,14.247
+4,"(2, 1, 1)",4,2,4,209,31,12,6.74,3135,3135,1501,0.0,340,10.845
+5,"(2, 2, 1)",5,2,4,1546,50,18,30.92,23190,23190,9028,0.0,858,3.7
+6,"(3, 2, 1)",6,2,4,13327,69,24,193.14,199905,199905,78497,0.0,10186,5.095

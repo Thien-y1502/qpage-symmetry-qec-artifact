@@ -1,0 +1,28 @@
+{
+  "stem": "fig6",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:37:33.109874+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig6.pdf",
+      "sha256": "1dc03e13e2db249eb3100c1711638fc2969e843f1a12376652d093764f2e38c3"
+    },
+    "svg": {
+      "file": "fig6.svg",
+      "sha256": "a5a51c2dda8c781cbb60d1a55eac72ace686e4522ae00de981cefcf4ff6923ef"
+    },
+    "png": {
+      "file": "fig6.png",
+      "sha256": "7cfea20abe2feb1424961ee22c0580a33d2df377ef31be1211f88832b7463ff0"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "353073f68610e3a52bfb841ab2d47a6edb6cb466c824eac2ebd3e92a8de3c515"
+    }
+  ],
+  "notes": "Lifecycle viability on 781 histories and multi-scale decoder capacity saturation."
+}

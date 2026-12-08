@@ -1,0 +1,12 @@
+{
+  "run_kind": "CPU_ONLY; no OpenQuantum calls, no GPU, no QPU",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "new_qpu_jobs": 0,
+  "statistical_unit": "finite model state/horizon, not independent random draws",
+  "timing_repeats_per_method_horizon_regime": 21,
+  "source_synthetic": true,
+  "hardware_certified": false,
+  "inference_limits": "The quotient is exact only under the stated group automorphisms; large-n table is count-only.",
+  "source_homology": "reused locked src/unified_paging.py without editing; newer orbit code independent"
+}

@@ -1,0 +1,9 @@
+layer,node,detail
+QEC_Physics,Fast_Tier,"d1=3, 17 qubits, pL=2.12e-3/cyc"
+QEC_Physics,Protected_Tier,"d2 in {5,7}, 49/97 qubits, pL=6.66e-4 or 2.01e-4"
+QEC_Physics,Cold_Tier,"Archival refresh, explicit FC/PC gates"
+QEC_Physics,Decoder_Gate,MWPM D_max=1 (FF/FP) vs D_max=2 (FC/PC unlocked)
+Quotient,Typed_Group,S_NH x S_NL x prod S_mt: 100% Bellman match
+Quotient,Blind_Group,"Untyped S_N: illegal merge, 6.00 != 4.45 failure"
+Bellman,Causal_Minimax,"V_t = max_e min_a [c + V_{t+1}(pi(T), b-u)]"
+Bellman,Online_Lifting,Concrete action + viability shield

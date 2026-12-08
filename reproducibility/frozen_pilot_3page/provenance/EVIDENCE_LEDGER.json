@@ -1,0 +1,14 @@
+{
+  "title": "Exact Symmetry Reduction for Finite-Horizon Logical Quantum Paging with Heterogeneous Protection Classes",
+  "format": "IEEEtran[conference] from user supplied IEEE_mau(9).zip; not IEEE journal class",
+  "pages": 18,
+  "references_used": 33,
+  "author_order": [
+    "Nguyen Minh Tuan",
+    "Bui Phi Hung"
+  ],
+  "source_zip_filename": "QPAGE_CPU_ORACLE_20261104.zip",
+  "source_zip_sha256": "f1f163394b22c35ae426c41d03fefd86b26aedae89fed636811d0c05e5dd524f",
+  "observed_QPU_jobs": 0,
+  "note": "No experiment changed. Figures are sourced from frozen CSV or are labeled conceptual/mathematical."
+}

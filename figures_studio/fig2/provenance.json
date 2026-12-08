@@ -1,0 +1,28 @@
+{
+  "stem": "fig2",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:34:24.913880+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig2.pdf",
+      "sha256": "d027fecf907372d404b1f478deac06d5f37ea4153947a73b823972fe2e8bf823"
+    },
+    "svg": {
+      "file": "fig2.svg",
+      "sha256": "c6f1800985c5effc814972e218c63b6f309f03daeb8e9ec621e7ede443e7d5fa"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "4d8d6c2cabae0e5e6c0a1827b9879d45fe9d96f9b861b33303d364cc8c9dd50f"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "15f59ed74427cf7cb1274cb4dd694b1f476c89fe6956f0c523e1fdcd72e77520"
+    }
+  ],
+  "notes": "Stim and PyMatching QEC calibration matching V2 demo standard."
+}

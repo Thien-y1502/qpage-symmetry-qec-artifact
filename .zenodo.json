@@ -1,0 +1,26 @@
+{
+  "title": "QEC-Calibrated Symmetry Reduction for Finite-Horizon Logical Quantum Paging: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Reproducibility code, Stim/PyMatching surface-code calibration tables, N=3..12 typed-orbit Bellman DP benchmarks, QFT/QAOA/MSD circuit workload traces, and V2 vector figures.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "quantum-error-correction",
+    "logical-quantum-paging",
+    "symmetry-reduction",
+    "stim",
+    "pymatching",
+    "minimax-dp"
+  ],
+  "creators": [
+    {
+      "name": "Nguyen, Minh Tuan",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    },
+    {
+      "name": "Bui, Phi Hung",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    }
+  ]
+}

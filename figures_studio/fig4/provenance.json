@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:38:21.936446+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "bd39412a35c542585b8c2863923938eefa0d74395931c46e1ec1bf9726a372f2"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "0f00382ed3510e033ec67f086869f7247ea0a0144128bf708e572cf9f13d3f42"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "efb151b0d4fe45a7c2bb81ee81b76d0fd3275aa7c27ce51cb09a3d0b09aa83ad"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "2dd46d329826c5975c4c120469b8430dfe48cf4ebb5390de0d3434c40705e339"
+    }
+  ],
+  "notes": "Protection-blind negative control mismatches across N and H plus frozen 3-page pilot."
+}

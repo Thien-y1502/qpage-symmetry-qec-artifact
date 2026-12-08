@@ -1,0 +1,9 @@
+{
+  "figure_id": "fig2",
+  "title": "Stim and PyMatching rotated surface-code calibration",
+  "palette": "Okabe-Ito",
+  "source_sha256": "15f59ed74427cf7cb1274cb4dd694b1f476c89fe6956f0c523e1fdcd72e77520",
+  "upstream_sources": {
+    "qec_calibration.csv": "15f59ed74427cf7cb1274cb4dd694b1f476c89fe6956f0c523e1fdcd72e77520"
+  }
+}
