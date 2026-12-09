@@ -146,8 +146,8 @@
 % =====================================================================
 \coordinate (L3topY) at ($(L2box.south) + (0, -1.05cm)$);
 
-% Three equal-height cards spanning exact inner width of L2box (3.40 + 4.15 + 3.85 + gaps)
-\node[box=oiBlue, text width=3.15cm, minimum height=2.25cm, anchor=north west] (ev)
+% Three top-aligned cards spanning exact inner width of L2box without word-break overflow
+\node[box=oiBlue, text width=2.95cm, minimum height=2.48cm, anchor=north west] (ev)
   at ($(xspace.west |- L3topY) + (0, -0.78cm)$) {
   \btitle{Public Event $e_t$}\\[4pt]
   Observed first: $e_t \in E(\ell_t)$\\
@@ -155,26 +155,27 @@
   \textsc{release}, \textsc{read}, \textsc{coh}
 };
 
-\node[box=oiPurple, text width=3.65cm, minimum height=2.25cm, right=0.38cm of ev] (dp) {
+\node[box=oiPurple, text width=3.45cm, minimum height=2.48cm, anchor=north west] (dp)
+  at ($(ev.north east) + (0.36cm, 0)$) {
   \btitle{Quotient Bellman DP}\\[4pt]
   $V_t(q,b) = \max_{[e]}\min_a$\\
   $\bigl[c + V_{t+1}(\pi(T),\, b - u_{\mathrm{err}})\bigr]$\\
   Exact parity ($N = 3\text{--}6$)
 };
 
-\path let \p1=(dp.east), \p2=(quot.east), \n1={\x2-\x1-0.38cm-13pt} in
-  node[box=oiGreen, text width=\n1, minimum height=2.25cm, anchor=west] (lift)
-  at ($(dp.east) + (0.38cm, 0)$) {
+\path let \p1=(dp.east), \p2=(quot.east), \n1={\x2-\x1-0.36cm-13pt} in
+  node[box=oiGreen, text width=\n1, minimum height=2.48cm, anchor=north west] (lift)
+  at ($(dp.north east) + (0.36cm, 0)$) {
   \btitle{Action Lifting \& Shield}\\[4pt]
   Evaluates labeled $A(x,e)$\\
   Rejects $\infty$ continuations\\
   $781/781$ viable histories
 };
 
-% Verification boundary footer spanning exact flush width from ev.west to lift.east
+% Verification boundary footer anchored cleanly below lift.south (>= 12pt open padding)
 \path let \p1=(ev.west), \p2=(lift.east), \n1={\x2-\x1-13pt} in
   node[box=oiSlate, text width=\n1, minimum height=1.28cm, anchor=north west] (cert)
-  at ($(ev.south west) + (0, -0.48cm)$) {
+  at ($(ev.west |- lift.south) + (0, -0.45cm)$) {
   \btitle{Verification \& Physical Certification Boundary}\\[2.5pt]
   Exact classical metadata equivalence verified ($0.0$ max diff); physical logical fidelity remains\\
   governed by Stim/PyMatching budget $b\,\varepsilon_0(p)$ and independent diamond-norm certification.
