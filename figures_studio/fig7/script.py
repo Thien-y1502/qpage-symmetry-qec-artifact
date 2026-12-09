@@ -73,7 +73,7 @@ for c_key, lab, col, mk, ls in ctrl_styles:
 
 ax2.set_xticks(n_vals)
 ax2.set_xlim(5.6, 12.4)
-ax2.set_ylim(210, 680)
+ax2.set_ylim(185, 680)
 ax2.set_xlabel(r"Logical pages $N$ (MSD, $D_{\max}=2$)")
 ax2.set_ylabel("Realized circuit trace cost")
 style_axes(ax2, grid="major")
@@ -84,9 +84,10 @@ pct_save = 100.0 * (1.0 - y_qpage_n10 / y_lru_n10)
 add_clean_lateral_callout(
     ax2,
     xy=(10, y_qpage_n10),
-    xytext=(7.6, 515.0),
+    xytext=(10.35, 236.0),
     text=rf"${pct_save:.1f}\%$ lower cost vs. LRU" + "\n" + r"($N=10$, minimax-compliant)",
-    color=OI["blue"], side="left", ha="center", va="center", shrinkB=7.0, fontsize=8.5, bold=False,
+    color=OI["blue"], side="left", ha="center", va="center", shrinkB=6.5, fontsize=8.5, bold=False,
+    bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor=OI["blue"], lw=0.80, alpha=0.96),
 )
 
 place_panel_top_legend(ax1, ncol=1, fontsize=8.5, pad=6.0, title_above=True)

@@ -101,7 +101,7 @@
 % =====================================================================
 % LAYER 2 (TOP RIGHT): SYMMETRY QUOTIENT
 % =====================================================================
-\coordinate (Rleft) at ($(L1box.east) + (1.45cm, 0)$);
+\coordinate (Rleft) at ($(L1box.east) + (2.15cm, 0)$);
 
 \node[box=oiSlate, text width=3.35cm, minimum height=3.10cm, anchor=north west] (xspace)
   at ($(Rleft |- fast.north) + (0.28cm, -0.22cm)$) {
@@ -204,11 +204,11 @@
 
 % 2. Layer 1 (Decoder Gate) -> Layer 3 (Public Event e_t):
 %    STRICT --| ORTHOGONAL (HORIZ right -> VERT up in clean gutter -> HORIZ into ev.west)
-\coordinate (gutterX) at ($(L1box.east)!0.50!(L3box.west)$);
+\coordinate (gutterX) at ($(L1box.east)!0.38!(L3box.west)$);
 \draw[oarr, oiGold, line width=1.25pt]
   (gate.east) -- (gutterX |- gate.east) |- (ev.west);
-\node[lblpill, above=3pt, text=oiGold, align=center]
-  at ($(gutterX |- ev.west)!0.50!(ev.west)$) {$u_{\mathrm{err}},\, D_{\max}$};
+\node[lblpill, anchor=south east, text=oiGold, align=center]
+  at ($(ev.west) + (-0.15cm, 3pt)$) {$u_{\mathrm{err}},\, D_{\max}$};
 
 \end{tikzpicture}
 \end{document}

@@ -58,18 +58,19 @@ for n_p, d_b, col, mk, ls, lab in styles:
 
 ax2.set_xticks([0, 1, 2, 3, 4, 5, 6])
 ax2.set_xlim(-0.35, 6.35)
-ax2.set_ylim(0, 95)
+ax2.set_ylim(0, 73)
 ax2.set_xlabel(r"Error-budget quanta $b$ ($p=0.003$, $d_2=5$, $H=3$)")
 ax2.set_ylabel("Viable typed orbits (%)")
 style_axes(ax2, grid="major")
 
-# Point cleanly down-right from upper-left open band (x=1.4, y=68) to (3, 21.74) with zero crossings
+# Place compact box strictly in open corridor b in [3.8, 5.9], y in [26.5, 36.5] (between 21.74% and 40.0%)
 add_clean_lateral_callout(
     ax2,
-    xy=(3, 21.74),
-    xytext=(1.45, 70.0),
+    xy=(5, 21.74),
+    xytext=(4.95, 25.8),
     text=r"$N=6$: $+50\%$ viable" + "\n" + r"($14.5\% \to 21.7\%$)",
-    color=OI["orange"], side="left", ha="center", va="bottom", shrinkB=6.5, fontsize=8.5, bold=False,
+    color=OI["orange"], side="left", ha="center", va="bottom", shrinkB=5.5, fontsize=8.5, bold=False,
+    bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor=OI["orange"], lw=0.80, alpha=0.96),
 )
 
 place_panel_top_legend(ax1, ncol=2, fontsize=8.5, pad=6.0, title_above=True)
