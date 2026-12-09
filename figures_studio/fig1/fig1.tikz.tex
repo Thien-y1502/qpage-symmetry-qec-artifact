@@ -32,7 +32,7 @@
   darr/.style={<->, line width=1.15pt, rounded corners=3pt},
   lblpill/.style={
     font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
-    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+    inner sep=2.0pt, align=center
   },
   box/.style={
     draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
@@ -74,25 +74,25 @@
   \textsc{pc}: $1$ ch ($D_{\max}=2$) \textbar\ \textsc{fc}: $2$ ch, $u=2$
 };
 
-% Layer 1 internal straight vertical arrows
+% Layer 1 internal straight vertical arrows (labels beside unbroken shafts)
 \draw[darr, oiBlue] (fast.south) -- (prot.north)
-  node[midway, lblpill, text=oiBlue] {\textsc{fp} ($1$ ch)};
+  node[midway, lblpill, right=3pt, text=oiBlue] {\textsc{fp} ($1$ ch)};
 
 \draw[darr, oiPurple] (prot.south) -- (cold.north)
-  node[midway, lblpill, text=oiPurple] {\textsc{pc} ($D_{\max}=2$)};
+  node[midway, lblpill, right=3pt, text=oiPurple] {\textsc{pc} ($D_{\max}=2$)};
 
 % Strict orthogonal right-side bypass bus for FC (2 ch): HORIZ -> VERT -> HORIZ
 \coordinate (fcBus) at ($(fast.east) + (0.78cm, 0)$);
 \draw[darr, oiOrange, dashed, line width=1.15pt]
   (fast.east) -- (fcBus) |- (cold.east);
-\node[lblpill, text=oiOrange, draw=oiOrange!55, line width=0.6pt]
+\node[lblpill, right=3pt, text=oiOrange]
   at ($(fcBus |- prot.center)$) {\textsc{fc}\\($2$ ch)};
 
 % Layer 1 title & background frame
 \node[hdr, text=oiBlue] (L1title) at ($(fast.north west) + (0, 0.48cm)$)
   {Layer 1: QEC Hierarchy \& Decoder Gate};
 \begin{scope}[on background layer]
-  \coordinate (L1NE) at ($(fcBus) + (0.58cm, 0.72cm)$);
+  \coordinate (L1NE) at ($(fcBus) + (1.28cm, 0.72cm)$);
   \coordinate (L1SW) at ($(gate.south west) + (-0.25cm, -0.25cm)$);
   \node[layerframe=oiBlue, fit=(L1title)(fast)(prot)(cold)(gate)(L1NE)(L1SW)] (L1box) {};
 \end{scope}
@@ -198,7 +198,7 @@
 \coordinate (midGapY)  at ($(L2box.south)!0.50!(L3box.north)$);
 \draw[oarr, oiGreen, line width=1.25pt]
   (quot.south -| dpEntryX) -- (dpEntryX);
-\node[lblpill, text=oiGreen, draw=oiGreen!75, line width=0.7pt]
+\node[lblpill, right=3pt, text=oiGreen]
   at (midGapY -| dpEntryX) {Exact orbit table $\pi(X)$};
 
 % 2. Layer 1 (Decoder Gate) -> Layer 3 (Public Event e_t):
@@ -206,8 +206,8 @@
 \coordinate (gutterX) at ($(L1box.east)!0.50!(L3box.west)$);
 \draw[oarr, oiGold, line width=1.25pt]
   (gate.east) -- (gutterX |- gate.east) |- (ev.west);
-\node[lblpill, text=oiGold, draw=oiGold!75, line width=0.7pt]
-  at ($(gutterX |- gate.east)!0.52!(gutterX |- ev.west)$) {$u_{\mathrm{err}},\, D_{\max}$};
+\node[lblpill, above=2pt, text=oiGold]
+  at ($(gate.east)!0.50!(gutterX |- gate.east)$) {$u_{\mathrm{err}},\, D_{\max}$};
 
 \end{tikzpicture}
 \end{document}

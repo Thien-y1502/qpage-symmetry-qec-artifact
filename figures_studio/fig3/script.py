@@ -10,7 +10,7 @@ if (HERE.parent / "q1_figure_kit.py").exists():
 elif SHARED_V2.exists():
     sys.path.insert(0, str(SHARED_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, place_top_legend, export_figure
 
 apply_style("ieee_journal", base_font=10.0, title_font=10.2, tick_font=9.5, legend_font=9.0)
 
@@ -20,7 +20,7 @@ OVERLEAF_PDF = HERE.parent.parent / "overleaf_package" / "fig3.pdf"
 df = pd.read_csv(CSV_PATH).sort_values("n_pages")
 N = df["n_pages"].to_numpy()
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.45), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.90), constrained_layout=True)
 
 ax1.plot(N, df["labeled_placements"], color=OI["orange"], marker="o", linestyle="-",
          label=r"Full labeled placements $N_{\mathrm{label}}$")
@@ -36,7 +36,6 @@ ax1.set_xlabel(r"Logical pages $N$ ($M = 4$" + "\u2013" + r"$12$ slots)")
 ax1.set_ylabel("Placement states / orbit classes")
 ax1.set_title("(a) Combinatorial State-Space Compression")
 style_axes(ax1, grid="major")
-ax1.legend(loc="upper left")
 
 y_n12_full = float(df[df["n_pages"] == 12]["labeled_placements"].iloc[0])
 ortho_callout(
@@ -71,7 +70,7 @@ ax2.set_xlabel(r"Logical pages $N$ ($H=2$, $B_{\max}=4$)")
 ax2.set_ylabel("Median CPU solve time (ms)")
 ax2.set_title("(b) Exact Crossover & Runtime Scaling")
 style_axes(ax2, grid="major")
-ax2.legend(loc="lower right")
+place_top_legend(fig, ncol=3, y=0.82, top_margin=0.77, fontsize=9.0)
 
 y_n6_full = float(full_df[full_df["n_pages"] == 6]["full_median_ms"].iloc[0])
 ortho_callout(

@@ -10,7 +10,7 @@ if (HERE.parent / "q1_figure_kit.py").exists():
 elif SHARED_V2.exists():
     sys.path.insert(0, str(SHARED_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, place_top_legend, export_figure
 
 apply_style("ieee_journal", base_font=10.0, title_font=10.2, tick_font=9.5, legend_font=9.0)
 
@@ -20,7 +20,7 @@ OVERLEAF_PDF = HERE.parent.parent / "overleaf_package" / "fig5.pdf"
 df = pd.read_csv(CSV_PATH)
 sub = df[df["decoder_budget"] == 2].copy()
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.45), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.95), constrained_layout=True)
 
 cases = [
     (0.001, 5, OI["green"], "o", "-", r"$p=0.001,\; d_2=5$"),
@@ -38,7 +38,6 @@ ax1.set_xlabel(r"Error-budget quanta $b$ (cap $b\,\varepsilon_0(p)$)")
 ax1.set_ylabel(r"Optimal minimax cost $V_0(\ell_{\bot}, b)$")
 ax1.set_title("(a) Cost vs. Budget Across QEC Regimes")
 style_axes(ax1, grid="major")
-ax1.legend(loc="upper right")
 
 y_d7_b4 = float(sub[(sub["physical_p"] == 0.003) & (sub["d_prot"] == 7) & (sub["error_budget_b"] == 4)]["val_empty"].iloc[0])
 ortho_callout(
@@ -68,7 +67,7 @@ ax2.set_xlabel(r"Error-budget quanta $b$ ($N=5$, $(2,2,1)$, $H=3$)")
 ax2.set_ylabel("Viable typed orbits (out of 50)")
 ax2.set_title("(b) Cold-Tier Viability From FC/PC Unlock")
 style_axes(ax2, grid="major")
-ax2.legend(loc="lower right")
+place_top_legend(fig, ncol=4, y=0.81, top_margin=0.76, fontsize=9.0, columnspacing=0.8, handletextpad=0.3)
 
 ortho_callout(
     ax2,

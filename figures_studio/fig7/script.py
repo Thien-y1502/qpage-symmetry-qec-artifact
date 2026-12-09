@@ -11,7 +11,7 @@ if (HERE.parent / "q1_figure_kit.py").exists():
 elif SHARED_V2.exists():
     sys.path.insert(0, str(SHARED_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, place_top_legend, export_figure
 
 apply_style("ieee_journal", base_font=10.0, title_font=10.2, tick_font=9.5, legend_font=9.0)
 
@@ -21,7 +21,7 @@ OVERLEAF_PDF = HERE.parent.parent / "overleaf_package" / "fig7.pdf"
 df = pd.read_csv(CSV_PATH)
 df["completed_bool"] = df["completed"].astype(str).str.lower() == "true"
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.55), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 4.00), constrained_layout=True)
 
 ctrls = [
     ("QPAGE_Typed_Minimax", "QPAGE\nTyped"),
@@ -58,7 +58,6 @@ ax1.set_yticks([0, 3, 6, 9, 12])
 ax1.set_ylabel("Completed traces (out of 12)")
 ax1.set_title(r"(a) Circuit Completion ($N=6$" + "\u2013" + r"$12$)")
 style_axes(ax1, grid="major")
-ax1.legend(loc="upper left")
 
 msd = df[(df["decoder_budget"] == 2) & (df["circuit"] == "MagicStateDistillation")].copy()
 n_vals = sorted(msd["n_pages"].unique())
@@ -78,7 +77,7 @@ ax2.set_xlabel(r"Logical pages $N$ (MSD, $D_{\max}=2$)")
 ax2.set_ylabel("Realized circuit trace cost")
 ax2.set_title(r"(b) Magic-State Distillation Cost ($D_{\max}=2$)")
 style_axes(ax2, grid="major")
-ax2.legend(loc="upper left")
+place_top_legend(fig, ncol=3, y=0.82, top_margin=0.77, fontsize=9.0, columnspacing=0.9, handletextpad=0.35)
 
 y_qpage_n10 = float(msd[(msd["controller"] == "QPAGE_Typed_Minimax") & (msd["n_pages"] == 10)]["total_cost"].iloc[0])
 y_lru_n10 = float(msd[(msd["controller"] == "LRU_Tier_Mgr") & (msd["n_pages"] == 10)]["total_cost"].iloc[0])

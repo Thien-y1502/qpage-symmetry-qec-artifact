@@ -6,12 +6,8 @@
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "quantum-error-correction",
-    "logical-quantum-paging",
-    "symmetry-reduction",
-    "stim",
-    "pymatching",
-    "minimax-dp"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {

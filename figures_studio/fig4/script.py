@@ -11,7 +11,7 @@ if (HERE.parent / "q1_figure_kit.py").exists():
 elif SHARED_V2.exists():
     sys.path.insert(0, str(SHARED_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, place_top_legend, export_figure
 
 apply_style("ieee_journal", base_font=10.0, title_font=10.2, tick_font=9.5, legend_font=9.0)
 
@@ -21,7 +21,7 @@ OVERLEAF_PDF = HERE.parent.parent / "overleaf_package" / "fig4.pdf"
 df = pd.read_csv(CSV_PATH)
 qec = df[df["source"] == "qec_blind_horizon"].copy()
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.45), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.90), constrained_layout=True)
 
 styles = {
     3: (OI["orange"], "o", "-", r"$N=3$, $(2,1,1)$: $71$" + "\u2013" + r"$320$"),
@@ -38,7 +38,6 @@ ax1.set_xlabel(r"Planning horizon $H$")
 ax1.set_ylabel("Protection-blind Bellman mismatches")
 ax1.set_title(r"(a) Blind Failures Across $N$ and $H$")
 style_axes(ax1, grid="major")
-ax1.legend(loc="upper left")
 
 y_n5_h2 = float(qec[(qec["n_pages"] == 5) & (qec["horizon"] == 2)]["blind_mismatches"].iloc[0])
 ortho_callout(
@@ -73,7 +72,7 @@ ax2.set_xlabel("Frozen 3-page pilot planning horizon")
 ax2.set_ylabel("Bellman value mismatches")
 ax2.set_title("(b) Typed Exactness vs. Blind Failure")
 style_axes(ax2, grid="major")
-ax2.legend(loc="upper left")
+place_top_legend(fig, ncol=3, y=0.82, top_margin=0.77, fontsize=9.0)
 
 ax2.text(0.80, 156, r"Counterexample ($H=1, b=0$):" + "\n" + r"$V_{\mathrm{full}}=6.00 \neq V_{\mathrm{blind}}=4.45$",
          fontsize=9.0, color=OI["slate"], ha="center", va="center",

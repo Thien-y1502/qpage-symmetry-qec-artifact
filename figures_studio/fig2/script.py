@@ -10,7 +10,7 @@ if (HERE.parent / "q1_figure_kit.py").exists():
 elif SHARED_V2.exists():
     sys.path.insert(0, str(SHARED_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, place_top_legend, export_figure
 
 apply_style("ieee_journal", base_font=10.0, title_font=10.2, tick_font=9.5, legend_font=9.0)
 
@@ -20,7 +20,7 @@ OVERLEAF_PDF = HERE.parent.parent / "overleaf_package" / "fig2.pdf"
 df = pd.read_csv(CSV_PATH)
 p_vals = sorted(df["physical_p"].unique())
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.35), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.85), constrained_layout=True)
 
 d_specs = [
     (3, r"Fast tier ($d_1=3$, $17$ qubits)", OI["orange"], "o", "-"),
@@ -45,7 +45,6 @@ ax1.set_xlabel(r"Physical depolarizing error rate $p$")
 ax1.set_ylabel(r"Per-cycle logical error rate $\widehat{p}_L$")
 ax1.set_title(r"(a) Stim Rotated Surface-Code Error Rate")
 style_axes(ax1, grid="major")
-ax1.legend(loc="upper left")
 
 y_d3_p1 = float(df[(df["distance"] == 3) & (df["physical_p"] == 0.001)]["p_L_per_cycle"].iloc[0])
 y_d7_p1 = float(df[(df["distance"] == 7) & (df["physical_p"] == 0.001)]["p_L_per_cycle"].iloc[0])
@@ -54,7 +53,7 @@ ortho_callout(
     ax1,
     rf"${ratio_a:.0f}\times$ suppression" + "\n" + r"($d=3 \to 7$, $p=0.001$)",
     xy=(0.001, y_d7_p1),
-    xytext=(0.0024, 3.8e-6),
+    xytext=(0.0029, 3.6e-6),
     color=OI["green"],
     mode="hv",
     fontsize=9.2,
@@ -83,7 +82,7 @@ ax2.set_xlabel(r"Active physical qubits per logical page ($2d^2 - 1$)")
 ax2.set_ylabel(r"MWPM decode latency ($\mu\mathrm{s}$/shot)")
 ax2.set_title("(b) PyMatching Latency vs. Qubit Footprint")
 style_axes(ax2, grid="major")
-ax2.legend(loc="upper left")
+place_top_legend(fig, ncol=3, y=0.82, top_margin=0.77, fontsize=9.0)
 
 sub_p3 = df[df["physical_p"] == 0.003].sort_values("active_qubits")
 lat_d3 = float(sub_p3["mwpm_us_per_shot_median"].iloc[0])

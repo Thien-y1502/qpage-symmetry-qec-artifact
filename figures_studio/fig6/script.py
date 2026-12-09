@@ -11,7 +11,7 @@ if (HERE.parent / "q1_figure_kit.py").exists():
 elif SHARED_V2.exists():
     sys.path.insert(0, str(SHARED_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, place_top_legend, export_figure
 
 apply_style("ieee_journal", base_font=10.0, title_font=10.2, tick_font=9.5, legend_font=9.0)
 
@@ -22,7 +22,7 @@ df = pd.read_csv(CSV_PATH)
 life = df[df["panel"] == "lifecycle_781"].copy()
 sat = df[df["panel"] == "viability_saturation"].copy()
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.45), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.90), constrained_layout=True)
 
 x = np.arange(len(life))
 colors = [OI["blue"], OI["green"], OI["orange"]]
@@ -63,7 +63,7 @@ ax2.set_xlabel(r"Error-budget quanta $b$ ($p=0.003$, $d_2=5$, $H=3$)")
 ax2.set_ylabel("Viable typed orbits (%)")
 ax2.set_title("(b) Decoder-Capacity Saturation")
 style_axes(ax2, grid="major")
-ax2.legend(loc="upper left", ncol=2, columnspacing=0.9, handlelength=1.8)
+place_top_legend(fig, ncol=3, y=0.82, top_margin=0.77, fontsize=9.0, columnspacing=0.9, handlelength=1.8)
 
 ortho_callout(
     ax2,
