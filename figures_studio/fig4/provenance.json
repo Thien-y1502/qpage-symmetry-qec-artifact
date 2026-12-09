@@ -2,20 +2,20 @@
   "stem": "fig4",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T03:08:14.058603+00:00",
+  "generated_utc": "2026-12-09T05:42:57.360035+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig4.pdf",
-      "sha256": "e1abb43397efe42142833f81c7a6b956b8fd8c2161e9fd0d72fabe2f4af68595"
+      "sha256": "45e4641266ec797c8e5146d395bf1f9845034115b0288044783e6d6393ce474d"
     },
     "svg": {
       "file": "fig4.svg",
-      "sha256": "1fd212185cb9ecb201eacfa6651cdb5a9574b8580323b3eef07c1f60f1a20e83"
+      "sha256": "9fd03bc91d10b6ef216319344de68a0791a75e306a179f73a312b753d3b5cb55"
     },
     "png": {
       "file": "fig4.png",
-      "sha256": "a892aaa00d939610bbad6e44668f3fef41d16c81240075cd44272b16bc51cdb1"
+      "sha256": "374c556deb9b1aaf37b64cc5436309539da3ddc3acb26609917bf0892bf4b7fe"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "2dd46d329826c5975c4c120469b8430dfe48cf4ebb5390de0d3434c40705e339"
     }
   ],
-  "notes": "Protection-blind negative control mismatches across N and H plus frozen 3-page pilot."
+  "notes": "Protection-blind negative control mismatches across N and H plus 3-page validation case."
 }

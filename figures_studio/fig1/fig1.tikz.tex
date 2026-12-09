@@ -50,28 +50,29 @@
 % =====================================================================
 % LAYER 1 (LEFT COLUMN): QEC & DECODER GATE -- uniform width 5.35cm
 % =====================================================================
-\node[box=oiBlue, text width=5.05cm, minimum height=1.78cm] (fast) at (0, 0) {
+\node[box=oiBlue, text width=4.80cm, minimum height=1.82cm] (fast) at (0, 0) {
   \btitle{Fast Compute Zone ($d_1 = 3$)}\\[3pt]
-  $17$ phys.\ qubits/page \textbar\ $p_L = 2.12\times 10^{-3}$/cyc\\
-  MWPM: $0.92\,\mu\mathrm{s}$/shot;\; \textsc{read}/\textsc{coh}
+  $17$ phys.\ qubits/page; $p_L = 2.12\times 10^{-3}$/cyc\\
+  MWPM: $0.92\,\mu\mathrm{s}$/shot; \textsc{read}/\textsc{coh}
 };
 
-\node[box=oiGreen, text width=5.05cm, minimum height=1.78cm, below=0.82cm of fast] (prot) {
+\node[box=oiGreen, text width=4.80cm, minimum height=1.82cm, below=0.80cm of fast] (prot) {
   \btitle{Protected Memory ($d_2 \in \{5, 7\}$)}\\[3pt]
-  $49$ or $97$ qubits \textbar\ $p_L \in \{6.66,\,2.01\}\times 10^{-4}$\\
+  $49$ or $97$ qubits/page\\
+  $p_L \in \{6.66,\,2.01\}\times 10^{-4}$/cyc\\
   MWPM: $6.57$ or $17.12\,\mu\mathrm{s}$/shot
 };
 
-\node[box=oiPurple, text width=5.05cm, minimum height=1.78cm, below=0.82cm of prot] (cold) {
+\node[box=oiPurple, text width=4.80cm, minimum height=1.78cm, below=0.80cm of prot] (cold) {
   \btitle{Cold Archival Storage}\\[3pt]
   Low active footprint ($\mathrm{res} \ge 0.25$)\\
   Code-switch $+$ teleport recall
 };
 
-\node[box=oiGold, text width=5.05cm, minimum height=1.82cm, below=0.82cm of cold] (gate) {
+\node[box=oiGold, text width=4.80cm, minimum height=1.82cm, below=0.80cm of cold] (gate) {
   \btitle{Decoder Gate ($D_{\max} \in \{1, 2\}$)}\\[3pt]
-  \textsc{ff}: $0$ ch, $u=0$ \textbar\ \textsc{fp}: $1$ ch, $u=1$\\
-  \textsc{pc}: $1$ ch ($D_{\max}=2$) \textbar\ \textsc{fc}: $2$ ch, $u=2$
+  \textsc{ff}: $0$ ch, $u=0$;\; \textsc{fp}: $1$ ch, $u=1$\\
+  \textsc{pc}: $1$ ch ($D_{\max}=2$);\; \textsc{fc}: $2$ ch, $u=2$
 };
 
 % Layer 1 internal straight vertical arrows (labels beside unbroken shafts)
@@ -100,9 +101,9 @@
 % =====================================================================
 % LAYER 2 (TOP RIGHT): SYMMETRY QUOTIENT
 % =====================================================================
-\coordinate (Rleft) at ($(L1box.east) + (1.15cm, 0)$);
+\coordinate (Rleft) at ($(L1box.east) + (1.45cm, 0)$);
 
-\node[box=oiSlate, text width=3.65cm, minimum height=3.10cm, anchor=north west] (xspace)
+\node[box=oiSlate, text width=3.35cm, minimum height=3.10cm, anchor=north west] (xspace)
   at ($(Rleft |- fast.north) + (0.28cm, -0.22cm)$) {
   \btitle{Labeled Space $X$}\\[5pt]
   Partial injections $N \to M$\\
@@ -112,19 +113,20 @@
 };
 
 % Strict orthogonal T-fork bus between xspace and the two quotient cards
-\coordinate (qForkX) at ($(xspace.east) + (0.65cm, 0)$);
+\coordinate (qForkX) at ($(xspace.east) + (0.55cm, 0)$);
 
-\node[box=oiOrange, text width=7.90cm, minimum height=1.60cm, anchor=north west] (blind)
-  at ($(qForkX |- fast.north) + (0.60cm, 0)$) {
+\node[box=oiOrange, text width=6.55cm, minimum height=1.60cm, anchor=north west] (blind)
+  at ($(qForkX |- fast.north) + (0.50cm, 0)$) {
   \btitle{Protection-Blind Control (Invalid Aggregation)}\\[3pt]
-  Merges $H$ and $L$ classes into $(n_F, n_P, n_C) \implies$ breaks cost equivariance\\
-  Counterexample: $V_{\mathrm{full}} = 6.00 \neq V_{\mathrm{blind}} = 4.45$;\; $10{,}186$ errors ($N=6$)
+  Merges $H$ and $L$ into $(n_F, n_P, n_C) \implies$ breaks cost equivariance\\
+  Counterexample: $V_{\mathrm{full}} = 6.00 \neq V_{\mathrm{blind}} = 4.45$; $10{,}186$ errors ($N=6$)
 };
 
-\node[box=oiGreen, text width=7.90cm, minimum height=1.72cm, below=0.42cm of blind] (quot) {
+\node[box=oiGreen, text width=6.55cm, minimum height=1.82cm, below=0.40cm of blind] (quot) {
   \btitle{Lawful Typed Quotient $X / G'$ (Exact Reduction)}\\[3pt]
-  $G' = S_{N_H} \times S_{N_L} \times \prod_r S_{m_r}$;\; key $\bigl((h_F,h_P,h_C),\,(l_F,l_P,l_C)\bigr)$\\
-  $N=6$: $69$ orbits ($502.8\times$ speedup) \textbar\ $N=12$: $424$ orbits ($459.3\,\mathrm{ms}$)
+  $G' = S_{N_H} \times S_{N_L} \times \prod_r S_{m_r}$; key $\bigl((h_F,h_P,h_C),\,(l_F,l_P,l_C)\bigr)$\\
+  $N=6$: $69$ orbits ($502.8\times$ speedup)\\
+  $N=12$: $424$ orbits ($459.3\,\mathrm{ms}$)
 };
 
 % STRICT --| ORTHOGONAL T-BUS (ZERO diagonals!)
@@ -145,7 +147,7 @@
 \coordinate (L3topY) at ($(L2box.south) + (0, -1.05cm)$);
 
 % Three equal-height cards spanning exact inner width of L2box (3.40 + 4.15 + 3.85 + gaps)
-\node[box=oiBlue, text width=3.52cm, minimum height=2.25cm, anchor=north west] (ev)
+\node[box=oiBlue, text width=3.15cm, minimum height=2.25cm, anchor=north west] (ev)
   at ($(xspace.west |- L3topY) + (0, -0.78cm)$) {
   \btitle{Public Event $e_t$}\\[4pt]
   Observed first: $e_t \in E(\ell_t)$\\
@@ -153,17 +155,16 @@
   \textsc{release}, \textsc{read}, \textsc{coh}
 };
 
-\node[box=oiPurple, text width=4.15cm, minimum height=2.25cm, right=0.46cm of ev] (dp) {
+\node[box=oiPurple, text width=3.65cm, minimum height=2.25cm, right=0.38cm of ev] (dp) {
   \btitle{Quotient Bellman DP}\\[4pt]
   $V_t(q,b) = \max_{[e]}\min_a$\\
   $\bigl[c + V_{t+1}(\pi(T),\, b - u_{\mathrm{err}})\bigr]$\\
-  Exact parity ($N = 3\dots 6$)
+  Exact parity ($N = 3\text{--}6$)
 };
 
-% Flush right card aligned cleanly to quot.east (exact same 2.25cm height!)
-\path let \p1=(dp.east), \p2=(quot.east), \n1={\x2-\x1-0.46cm-13pt} in
+\path let \p1=(dp.east), \p2=(quot.east), \n1={\x2-\x1-0.38cm-13pt} in
   node[box=oiGreen, text width=\n1, minimum height=2.25cm, anchor=west] (lift)
-  at ($(dp.east) + (0.46cm, 0)$) {
+  at ($(dp.east) + (0.38cm, 0)$) {
   \btitle{Action Lifting \& Shield}\\[4pt]
   Evaluates labeled $A(x,e)$\\
   Rejects $\infty$ continuations\\
@@ -206,8 +207,8 @@
 \coordinate (gutterX) at ($(L1box.east)!0.50!(L3box.west)$);
 \draw[oarr, oiGold, line width=1.25pt]
   (gate.east) -- (gutterX |- gate.east) |- (ev.west);
-\node[lblpill, above=2pt, text=oiGold]
-  at ($(gate.east)!0.50!(gutterX |- gate.east)$) {$u_{\mathrm{err}},\, D_{\max}$};
+\node[lblpill, above=3pt, text=oiGold, align=center]
+  at ($(gutterX |- ev.west)!0.50!(ev.west)$) {$u_{\mathrm{err}},\, D_{\max}$};
 
 \end{tikzpicture}
 \end{document}

@@ -1,8 +1,8 @@
-# QEC-Calibrated Symmetry Reduction for Finite-Horizon Logical Quantum Paging
+# Exact Symmetry Reduction for Finite-Horizon Logical Quantum Paging Under Error-Budget and Decoder Constraints
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility code, Stim/PyMatching surface-code calibration tables, N=3..12 typed-orbit Bellman DP benchmarks, QFT/QAOA/MSD circuit workload traces, and V2 vector figures.
+Reproducibility code, benchmark data, and vector figures for QEC-calibrated symmetry reduction in finite-horizon logical quantum paging.
 
 ## Repository Structure
 

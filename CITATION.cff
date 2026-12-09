@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite the accompanying manuscript and repository."
-title: "QEC-Calibrated Symmetry Reduction for Finite-Horizon Logical Quantum Paging — Reproducibility & Figure Artifact"
+title: "Exact Symmetry Reduction for Finite-Horizon Logical Quantum Paging Under Error-Budget and Decoder Constraints — Reproducibility & Figure Artifact"
 version: "1.0.0"
 date-released: "2026-12-09"
 license: MIT

@@ -2,20 +2,20 @@
   "stem": "fig2",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T03:09:43.161709+00:00",
+  "generated_utc": "2026-12-09T05:42:34.099853+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig2.pdf",
-      "sha256": "5818bf82ab27d2b3f8c54a8a037bf4dde09ce5c14f49193e88338017edc4cb19"
+      "sha256": "ad61f3bfc49a97164ab7c7a7380acb78e2987f8093e08a8d9f722e7184f70837"
     },
     "svg": {
       "file": "fig2.svg",
-      "sha256": "45e8fab27e3be519172afbbbf477fa0068a304238c335fddc735b5347a24e6c3"
+      "sha256": "e5d6dd8aebf27013356773d57605ab1cd2c95bdbf9e78583eaa2ac800d1dcf2c"
     },
     "png": {
       "file": "fig2.png",
-      "sha256": "5961388912738418b4c4dabc20c62b7817a1c0c4b93058cb6468290040667fc2"
+      "sha256": "b94e34cd13d576300588720e4cc7919feac5ea508c5f0cb440f51da20a800edb"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "15f59ed74427cf7cb1274cb4dd694b1f476c89fe6956f0c523e1fdcd72e77520"
     }
   ],
-  "notes": "Stim and PyMatching QEC calibration matching V2 demo standard."
+  "notes": "Stim surface-code logical error rates and PyMatching MWPM latency."
 }
