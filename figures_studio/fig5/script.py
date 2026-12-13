@@ -61,7 +61,7 @@ ax2.fill_between(r1["error_budget_b"], r1["viable_orbits"], r2["viable_orbits"],
 
 ax2.set_xticks([0, 1, 2, 3, 4, 6])
 ax2.set_xlim(-0.35, 6.35)
-ax2.set_ylim(0, 9.6)
+ax2.set_ylim(0, 9.8)
 ax2.set_xlabel(r"Error-budget quanta $b$ ($N=5$, $(2,2,1)$, $H=3$)")
 ax2.set_ylabel("Viable typed orbits (out of 50)")
 style_axes(ax2, grid="major")
@@ -69,7 +69,7 @@ style_axes(ax2, grid="major")
 add_clean_lateral_callout(
     ax2,
     xy=(3, 7),
-    xytext=(1.75, 8.0),
+    xytext=(1.35, 8.2),
     text=r"$+40\%$ viable orbits" + "\n" + r"($5 \to 7$ via FC/PC)",
     color=OI["blue"], side="left", ha="center", va="center", shrinkB=7.0, fontsize=8.5, bold=False,
 )

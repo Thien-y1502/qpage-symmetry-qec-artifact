@@ -1,22 +1,22 @@
 {
   "stem": "fig1",
-  "renderer": "LaTeX_TikZ_Standalone_Tectonic_0.17.0",
-  "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T17:33:22.522421+00:00",
-  "dpi_png": 600,
-  "source_tex": "fig1.tikz.tex",
+  "renderer": "Matplotlib_3.12_STIX_Vector",
+  "style_version": "V5_TopJournal_GraphicRich_CollisionFree",
+  "generated_utc": "2026-12-13T14:24:32.843988+00:00",
+  "dpi_png": 300,
   "outputs": {
     "pdf": {
       "file": "fig1.pdf",
-      "sha256": "54fbdab27284957bac20aeec7fa041780a73fe6560addfbd504bd274c0b0d030"
-    },
-    "png": {
-      "file": "fig1.png",
-      "sha256": "7612c93ef77f9d89267401fa1e6a649d1dca1126a0c4712583e75d076c780271"
+      "sha256": "e04592d6ddfbb6df60119753e39b947c3ed9819574f17ace3390caf404124387"
     },
     "svg": {
       "file": "fig1.svg",
-      "sha256": "952ce61dd92b7ec20dc2c8ac3a042232f019403e972befa27817f85cf11dc33b"
+      "sha256": "d43d2e03d7aa49c93d13c3d68143709eab0b9addf1b60bc97113e7f15cad3aa1"
+    },
+    "png": {
+      "file": "fig1.png",
+      "sha256": "8f99087a6315eeb8f2b8cf93b01ee3f310b6dd3b6c261dd17992e7fd91895b8c"
     }
-  }
+  },
+  "notes": "V5 Collision-free typography & routing upgrade (PrMed >= 8.2 pt, Pr25 >= 7.8 pt at 507 pt IEEE width; wide inter-layer gutter; clean margins in Box 2 & 3B)."
 }
