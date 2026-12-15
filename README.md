@@ -13,6 +13,17 @@ Reproducibility code, benchmark data, and vector figures for QEC-calibrated symm
 - `SHA256SUMS.txt` — Cryptographic integrity manifest for all archived files.
 - `CITATION.cff` & `.zenodo.json` — Structured citation and Zenodo archival metadata.
 
+## Quick CPU Start (scikit-learn / NumPy / SciPy — No PyTorch Required)
+
+To run live exact orbit-quotient compression, exhaustive Full-DP vs. Typed-Quotient vs. Protection-Blind Bellman parity verification, `scikit-learn` log-scaling analysis, and offline verification of all archived Stim/PyMatching QEC and 96-trace circuit workload tables without installing Stim, PyMatching, or PyTorch:
+
+```bash
+pip install -r requirements_cpu.txt
+py -3.12 run_sklearn_repro.py
+```
+
+Verified parity summaries and plots are saved to `outputs_cpu/` in under 5 seconds.
+
 ## License & Scope
 
 Released under the [MIT License](LICENSE). This repository contains strictly the standalone academic code, benchmark data, and figure-generation pipelines required to reproduce the published manuscript results.

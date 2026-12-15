@@ -1,0 +1,57 @@
+{
+  "paper": "22_Exact_Symmetry_Reduction_Logical_Quantum_Paging",
+  "status": "PASS",
+  "runtime_seconds": 0.707,
+  "live_bellman_parity": {
+    "N3": {
+      "n_pages": 3,
+      "labeled_states": 73,
+      "typed_orbits": 25,
+      "blind_orbits": 11,
+      "total_comparisons": 1095,
+      "typed_exact_matches": 1095,
+      "max_abs_diff": 0.0,
+      "blind_mismatches": 156,
+      "full_ms": 3.6822000110987574,
+      "typed_ms": 1.3685000012628734
+    },
+    "N4": {
+      "n_pages": 4,
+      "labeled_states": 209,
+      "typed_orbits": 31,
+      "blind_orbits": 12,
+      "total_comparisons": 3135,
+      "typed_exact_matches": 3135,
+      "max_abs_diff": 0.0,
+      "blind_mismatches": 340,
+      "full_ms": 15.19529998768121,
+      "typed_ms": 2.239900000859052
+    }
+  },
+  "n12_combinatorial_check": {
+    "labeled_placements": 53334454417,
+    "typed_orbits": 424,
+    "compression_ratio": 125788807.59
+  },
+  "sklearn_orbit_log_scaling": {
+    "power_exponent": 2.1392,
+    "r2": 0.9762
+  },
+  "workload_audit_96_traces": {
+    "d1_qft_qaoa_deadlocks": "8/8",
+    "d1_msd_deadlocks": "3/4",
+    "d2_typed_completion": "12/12",
+    "d2_msd_cost_savings_vs_lru_pct": [
+      27.02,
+      31.69,
+      41.75,
+      40.29
+    ],
+    "d2_wilcoxon_lru_gt_qpage_p": 0.000244140625
+  },
+  "generated_files": [
+    "qpage_orbit_compression_and_speedup.png",
+    "qpage_qec_and_workload_outcomes.png",
+    "cpu_repro_summary.json"
+  ]
+}

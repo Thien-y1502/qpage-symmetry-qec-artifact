@@ -1,0 +1,517 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,multirow}
+\usepackage{cite,url}
+\usepackage{algorithm,algpseudocode}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+
+\begin{document}
+
+\title{QEC-Calibrated Symmetry Reduction for Finite-Horizon Logical Quantum Paging}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Nguyen Minh Tuan}
+\IEEEauthorblockA{
+\textit{Quantum Intelligence Algorithms Laboratory}\\
+\textit{Department of Information Security,}\\
+\textit{Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+minhtuan@ptit.edu.vn
+}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Bui Phi Hung}
+\IEEEauthorblockA{
+\textit{Quantum Intelligence Algorithms Laboratory}\\
+\textit{Department of Information Security,}\\
+\textit{Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+n23dcat028@student.ptithcm.edu.vn
+}
+}
+\maketitle
+
+\begin{abstract}
+Managing unknown logical quantum states across heterogeneous error-corrected storage tiers requires classical supervisory control that respects code-distance footprints, syndrome-decoding latency, and cumulative error budgets. This study formulates a causal finite-horizon minimax dynamic program for logical quantum paging. The model is parameterized by stabilizer-circuit simulations in Stim and minimum-weight perfect-matching (MWPM) decoding in PyMatching across rotated surface-code distances \(d\in\{3,5,7\}\) and depolarizing noise \(p\in\{0.001,0.003,0.005\}\). At \(p=0.003\), moving a logical page from Fast (\(d_1=3\), 17 qubits) to Protected storage (\(d_2=5\), 49 qubits; \(d_2=7\), 97 qubits) lowers per-cycle logical error from \(2.12\times 10^{-3}\) to \(6.66\times 10^{-4}\) and \(2.01\times 10^{-4}\). That move also raises MWPM latency from \(0.92\) to \(6.57\) and \(17.12~\mu\mathrm{s}\). Explicit decoder-channel gating resolves Fast--Cold and Protected--Cold transitions under single-channel (\(D_{\max}=1\)) and dual-channel (\(D_{\max}=2\)) decoding. A class-aware group-action quotient preserves exact Bellman values, request envelopes, and lifted actions. Exhaustive checks across \(N\in\{3,4,5,6\}\) pages confirm \(100\%\) value parity across \(1{,}095\) to \(199{,}905\) tuples, cutting \(N=6\) solve time from \(11{,}961.97\) to \(23.79~\mathrm{ms}\) (\(502.79\times\) speedup). The quotient scales to \(N=12\) (\(5.33\times 10^{10}\) placements compressed to \(424\) orbits in \(459.27~\mathrm{ms}\)), whereas a protection-blind control incurs \(156\)--\(10{,}186\) mismatches. Across \(96\) closed-loop QFT, QAOA, and Magic-State Distillation (MSD) traces (\(N=6..12\)), \(D_{\max}=1\) triggers Cold-tier deadlocks on \(8/8\) QFT/QAOA and \(3/4\) typed MSD runs. Under \(D_{\max}=2\), completion reaches \(100\%\) and MSD cost drops by \(27.0\%\)--\(41.8\%\) relative to LRU, confirmed by \(7{,}300/7{,}300\) homogeneous, \(5{,}110/5{,}110\) typed, and \(781/781\) three-page lifecycle benchmarks.
+\end{abstract}
+
+\begin{IEEEkeywords}
+logical quantum paging, quantum error correction, surface code, symmetry reduction, minimax dynamic programming, minimum-weight perfect matching, heterogeneous quantum memory.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+Logical quantum information cannot be managed as a duplicable classical byte array. An encoded logical page may be entangled with external reference registers, unauthorized readout destroys coherent superpositions, and unknown quantum states cannot be cloned across cache tiers. Recent quantum-memory architectures explicitly separate storage density, code distance, connectivity, and classical syndrome-decoding overhead across heterogeneous zones \cite{naturememory24,pattison25,hetec25,kim26}. Concurrently, quantum network and multiprogramming operating systems distinguish classical supervisory scheduling software from the physical quantum operations supervised by that controller \cite{delledonne25,qos25}. Within such architectures, a classical memory manager must decide when to admit, release, retain, promote, or demote logical pages under incoming operational requests while respecting finite physical error budgets and decoder channel limits.
+
+Finite-horizon minimax dynamic programming (DP) provides an exact reference policy when the current request is observed before acting and future requests vary over a state-dependent public envelope. Directly tabulating labeled logical-to-physical placements, however, suffers severe combinatorial explosion: assigning \(N\) logical pages to \(M\) physical slots produces \(N_{\mathrm{label}}(N,M)\) partial injections, reaching \(13{,}327\) placements at \(N=6, M=6\) and exceeding \(5.33\times 10^{10}\) placements at \(N=12, M=12\). Classical symmetry reduction for DP relies on group equivariance of transitions and stage costs \cite{maidens18}, yet two pitfalls prevent naive application to quantum memory. First, merging pages with unequal protection requirements or physical migration charges breaks Bellman equivariance and yields unsafe continuation values. Second, abstract integer cost models decoupled from stabilizer circuits and decoder latency fail to capture how code distance, physical qubit footprint, and archival Cold-tier switching constrain real transition feasibility.
+
+A separate physical boundary governs coherent control. When an address register can be placed in superposition across storage paths, path-dependent syndrome leakage or environment entanglement distinguishes histories that appear identical in classical metadata \cite{oi03,abbott20,qram25}. A rigorous logical-paging study must therefore maintain two distinct evidential layers. The first provides calibrated classical control over QEC-parameterized tier signatures, while the second states an explicit whole-channel certification boundary for what classical metadata optimization does not prove about physical quantum channels.
+
+This article addresses both physical grounding and scalability through a QEC-calibrated symmetry-reduction architecture with four main contributions. Section~\ref{sec:model} and Table~\ref{tab:symbols} formulate a QEC-calibrated system model parameterized by Stim stabilizer circuits \cite{stim21} and PyMatching MWPM decoding \cite{pymatching25} across rotated surface-code distances \(d\in\{3,5,7\}\) and physical noise \(p\in\{0.001,0.003,0.005\}\). The model explicitly defines Fast--Cold and Protected--Cold transitions under single-channel (\(D_{\max}=1\)) and dual-channel (\(D_{\max}=2\)) decoder gates. Section~\ref{sec:symmetry} establishes exact symmetry results (Theorem~\ref{thm:orbit}, Propositions~\ref{prop:typed}--\ref{prop:budget}, and Lemma~\ref{lem:bellmanmono}) specifying when typed page-and-slot quotients preserve minimax values and concrete lifted actions, alongside finite counterexamples falsifying protection-blind reduction. Sections~\ref{sec:expdesign}--\ref{sec:results} (Tables~\ref{tab:qec}--\ref{tab:scaling}, Figures~\ref{fig:qec}--\ref{fig:blind}) report exhaustive exactness and CPU scaling evaluations with \(100\%\) value agreement across \(N\in\{3,4,5,6\}\) (\(1{,}095\) to \(199{,}905\) comparisons) and a \(502.79\times\) CPU speedup at \(N=6\). Typed-quotient solves scale to \(N=12\) (\(5.33\times 10^{10}\to 424\) orbits in \(459.27~\mathrm{ms}\)), supported by three-page exactness and \(781\)-trace lifecycle viability benchmarks. Finally, Sections~\ref{sec:results}--\ref{sec:boundaries} (Tables~\ref{tab:regimes}--\ref{tab:boundaries}, Figures~\ref{fig:regimes}--\ref{fig:workloads}) examine QEC regime transitions, decoder saturation, circuit workloads, and validity boundaries. These analyses show how unlocking Fast--Cold and Protected--Cold transitions eliminates Cold-tier deadlocks across QFT, QAOA, and Magic-State Distillation traces (\(N=6..12\)) and raises viable orbit fractions by up to \(50\%\) at \(N=6\).
+
+\section{Related Work and Positioning}\label{sec:related}
+
+\subsection{Heterogeneous QEC Memories and Decoder Resources}
+Modern fault-tolerant memory proposals expose sharp trade-offs among qubit overhead, logical error suppression, and classical decoding bandwidth. Bivariate-bicycle LDPC constructions reduce physical-to-logical qubit ratios via non-local stabilizer layouts \cite{naturememory24}, while hierarchical LDPC memories organize local versus distant storage levels \cite{pattison25}. Heterogeneous code architectures such as HetEC explicitly combine multiple QEC families inside one machine to balance footprint and access latency \cite{hetec25}. Physical quantum-memory experiments further demonstrate distinct cascaded and bucket-brigade addressing dynamics with nontrivial hardware noise constraints \cite{li26,shen26}.
+
+Alongside physical layouts, quantum operating-system and compilation frameworks separate classical scheduling logic from hardware execution \cite{delledonne25,qos25,qpanda26}. System-level controller--decoder studies show that syndrome-extraction throughput and classical matching bandwidth constrain logical clock speed \cite{kim26,controllerdecoder26}. Hardware local clustering decoders, learned neural decoders, low-overhead planar logical measurements, and superconducting real-time feedback tests all point to a shared hardware bottleneck \cite{clustering25,lee26,natrealtime26,yang26}. Syndrome decoding latency grows sharply with code distance and cannot be treated as a free unit operation. The present work wires Stim circuit-level logical error rates and PyMatching Sparse Blossom CPU latencies directly into the transition feasibility and stage-cost parameters of the paging controller.
+
+\subsection{Dynamic Programming Symmetry, Paging, and Coherent Access}
+Symmetry reduction for dynamic programming establishes exact value invariance when a group acts equivariantly on states, admissible actions, transitions, and stage rewards \cite{maidens18}. In classical caching and scheduling, recent empirical evaluations by Tuan and collaborators analyze paging smoothness versus competitiveness \cite{tuanpaging25}, paging-inspired search optimization \cite{tuanpyswarms25}, and smoothing-aware replacement in heterogeneous slot-based caches \cite{tuanSG26}. Those classical studies inform heterogeneous tier accounting and stability diagnostics, while addressing classical hit-rate and smoothness metrics rather than QEC logical error budgets or quantum coherence preconditions.
+
+For quantum-native control, quantum Markov decision processes (QMDPs) formulate policies directly over density operators and quantum channels \cite{saldi25}. By contrast, the controller examined here intentionally keeps unknown logical quantum payloads unmeasured in classical location--budget metadata, preventing unauthorized wavefunction collapse. Recent fault-tolerant neutral-atom, superconducting below-threshold surface-code, and measurement-free logical computation experiments highlight rapid advances in coherent state transport and code conversion \cite{bluvstein26,google25,butt26,paletta26}. Because physical transfer fidelity also depends on path-erasure and environment distinguishability \cite{oi03,abbott20,qram25}, classical quotient validity must remain explicitly separated from physical channel certification.
+
+The positioning summary in Table~\ref{tab:literature} contrasts representative recent studies across memory hardware, operating systems, DP reduction, classical paging, and quantum control.
+
+\begin{table*}[ht!]
+\caption{Positioning Relative to Representative Quantum Memory, Operating-System, and Symmetry-Control Studies}
+\label{tab:literature}
+\centering\footnotesize
+\begin{tabular}{p{.18\textwidth}p{.21\textwidth}p{.23\textwidth}p{.28\textwidth}}
+\toprule
+Research Direction & Primary Technical Object & Resource and QEC Grounding & Distinction in Present Study \\
+\midrule
+Heterogeneous QEC memories \cite{naturememory24,pattison25,hetec25} & Multi-code layouts and hierarchical LDPC blocks & Static qubit-overhead and threshold characterizations & Dynamic finite-horizon minimax placement and migration across calibrated tiers \\
+Quantum OS and decoders \cite{kim26,delledonne25,qos25,controllerdecoder26} & Classical schedulers and decoder allocation & Runtime scheduling or decoder bandwidth bounds & Exact Bellman reference with Stim/PyMatching calibration and \(D_{\max}\) gating \\
+DP symmetry reduction \cite{maidens18} & Group-equivariant value quotients & Generic continuous or finite MDP dynamics & Class-aware typed quotient for causal \(\max_e\min_a\) paging plus blind falsification \\
+Classical heterogeneous paging \cite{tuanpaging25,tuanpyswarms25,tuanSG26} & Smoothness and slot-guarded LRU & Classical eviction and stability metrics & Exact minimax DP with QEC error budgets and \(N=3..12\) state compression \\
+Quantum MDPs and channels \cite{oi03,abbott20,saldi25} & Density-matrix policies and channel interference & Whole-channel diamond-norm / environment overlap & Classical metadata separation with explicit diamond-norm certification boundary \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+No numerical dominance over full multiprogramming operating systems or physical QEC hardware decoders is implied by Table~\ref{tab:literature}; rather, the matrix isolates the classical minimax control gap addressed here.
+
+\section{QEC-Calibrated System Model and Transition Semantics}\label{sec:model}
+
+\subsection{Architecture, Storage Tiers, and Unified Notation}
+Consider \(N\) labeled logical quantum pages \(P=\{0,1,\dots,N-1\}\) competing for \(M\) physical storage slots \(S=\{0,1,\dots,M-1\}\) partitioned across three tiers \(\mathcal{T}=\{\mathrm{F},\mathrm{P},\mathrm{C}\}\) with tier capacities \((m_F,m_P,m_C)\) satisfying \(m_F+m_P+m_C=M\). As illustrated in Figure~\ref{fig:arch}, the architecture separates three interacting layers. Layer~1 handles physical QEC calibration via Stim and PyMatching, Layer~2 performs lawful typed symmetry quotienting contrasted with protection-blind control, and Layer~3 runs causal minimax Bellman recursion with online action lifting.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1.pdf}
+\caption{End-to-end QEC-to-quotient logical quantum paging workflow and verified scaling contrast. Panel~(a) summarizes the three-tier memory hierarchy across Fast (\(d_1=3\)), Protected (\(d_2\in\{5,7\}\)), and Cold storage calibrated by Stim and PyMatching at \(p=0.003\) (Table~\ref{tab:qec}), with transitions gated by decoder channel capacity \(D_{\max}\in\{1,2\}\). Panel~(b) traces exact compression from labeled placements \(X\) (\(5.33\times 10^{10}\) states at \(N=12\)) to the lawful typed quotient \(X/G'\) (\(424\) orbits in \(459.3~\mathrm{ms}\)) and causal minimax Bellman recursion with online action lifting, contrasting the invalid protection-blind merge. Panel~(c) plots measured CPU solve-time scaling across \(N=3..12\) (Table~\ref{tab:scaling}, \(502.8\times\) speedup at \(N=6\)) and contrasts \(0\) typed-quotient parity errors against \(10{,}186\) protection-blind mismatches across \(199{,}905\) tuples at \(N=6, H=2\).}
+\label{fig:arch}
+\end{figure*}
+
+Each tier corresponds to a distinct physical QEC operating point. The Fast Compute Zone (\(\mathrm{F}\)) provides active logical compute slots encoded at rotated surface-code distance \(d_1=3\), requiring \(q_{\mathrm{phys}}(3)=2d_1^2-1=17\) active data and syndrome qubits per page. Pages must reside in the Fast zone after an action to serve \(\mathrm{READ}\) or two-page coherent \(\mathrm{COH}\) requests. Protected Memory (\(\mathrm{P}\)) provides fault-tolerant storage slots at higher distance \(d_2\in\{5,7\}\) (\(q_{\mathrm{phys}}(5)=49\) or \(q_{\mathrm{phys}}(7)=97\) active qubits per page). That tier lowers per-cycle logical error \(\widehat{p}_L(d_2,p)\) at the expense of higher qubit footprint and MWPM decoding latency \(\widehat{\tau}_{\mathrm{dec}}(d_2,p)\). Cold Archival Storage (\(\mathrm{C}\)) holds syndrome-refreshed archival slots with minimal active compute-zone contention, incurring code-switching and teleportation overhead upon recall.
+
+The page set is partitioned into \(N_H\) high-protection pages and \(N_L=N-N_H\) standard pages. A partial injective placement map \(\ell:P\to S\cup\{\bot\}\) satisfies \(\ell(p)=\ell(q)\neq\bot\implies p=q\), where \(\bot\) marks an inactive (unallocated) page. The controller also tracks discrete cumulative error-budget quanta \(b\in\{0,1,\dots,B_{\max}\}\). Every error-budget quantum equals one calibrated \(d_1=3\) epoch logical error probability \(\varepsilon_0(p)=\widehat{P}_L(d_1=3,p)\), bounding total modeled logical error probability over the horizon by \(b\,\varepsilon_0(p)\). The complete metadata state is \(x=(\ell,b)\). All mathematical symbols, domains, QEC calibrations, and observation timings are unified in Table~\ref{tab:symbols}.
+
+\begin{table*}[ht!]
+\caption{Unified Symbol-to-System Mapping Across QEC Calibration and Quotient Control}
+\label{tab:symbols}
+\centering\footnotesize
+\begin{tabular}{p{.16\textwidth}p{.19\textwidth}p{.37\textwidth}p{.18\textwidth}}
+\toprule
+Symbol & Mathematical Domain & Physical QEC and System Role & Evaluation Stage \\
+\midrule
+\(P, S\) & Finite sets, \(|P|=N,|S|=M\) & Logical pages (\(N_H\) high, \(N_L\) standard) and slots \((m_F,m_P,m_C)\) & Instance config \\
+\(\ell: P\to S\cup\{\bot\}\) & Partial injection & Active slot assignment; \(\bot\) denotes unallocated page & Observed at \(t^-\) \\
+\(d_1, d_2, q_{\mathrm{phys}}(d)\) & \(\{3,5,7\}\); \(2d^2-1\) qubits & Rotated surface-code distances; \(17, 49, 97\) active physical qubits & Fixed hardware tier \\
+\(p,\widehat{P}_L,\widehat{p}_L\) & \((0,1)\) probability & Physical depolarizing rate; Stim epoch and per-cycle logical error & Pre-solve Stim \\
+\(\widehat{\tau}_{\mathrm{dec}}(d,p)\) & \(\mathbb{R}_{>0}\), \(\mu\mathrm{s}/\mathrm{shot}\) & Median PyMatching Sparse Blossom MWPM CPU decoding latency & Pre-solve PyMatching \\
+\(\varepsilon_0(p), b\) & \(\widehat{P}_L(d_1,p)\); \(\{0,\dots,B_{\max}\}\) & Error-budget quantum and remaining quanta (cap \(b\,\varepsilon_0(p)\)) & Tracked in \(x=(\ell,b)\) \\
+\(D_{\max}\in\{1,2\}\) & \(\mathbb{Z}_{>0}\), decoder channels & Concurrent MWPM channels (\(1\): FF/FP only; \(2\): FC/PC unlocked) & Regime constraint \\
+\(u_{\mathrm{err}}(a), d_{\mathrm{dec}}(a)\) & \(\mathbb{Z}_{\ge 0}\) quanta / channels & Error quanta and decoder channels consumed by primitive \(a\) & Transition table \\
+\(c_{\mathrm{res}}, c_{\mathrm{mv}}\) & \(\mathbb{R}_{\ge 0}\) normalized units & Qubit-error residency penalty and decoder-latency migration cost & Fixed by \((p,d_2)\) \\
+\(e_t\in\mathcal{E}(\ell_t)\) & Public request envelope & Current request observed before action selection & Revealed at step \(t\) \\
+\(V_t(\ell,b)\) & \(\mathbb{R}_{\ge 0}\cup\{+\infty\}\) & Causal finite-horizon minimax Bellman cost (\(\max_e\min_a\)) & Backward DP \\
+\(G', q(x)\) & Finite group; \(X\to X/G'\) & Class-preserving group and typed orbit signature \(((h_F,h_P,h_C),(l_F,l_P,l_C))\) & Every state lookup \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Explicit Fast--Cold and Protected--Cold Transition Rules}
+At step \(t\), the controller observes a request \(e_t\) drawn from the state-dependent public envelope
+\begin{align}\label{eq:envelope}
+\mathcal{E}(\ell) &= \{\mathrm{IDLE}\}
+\cup\{\mathrm{CREATE}_p : \ell(p)=\bot,\,|O_\ell|<M\}\notag\\
+&\quad\cup\{\mathrm{RELEASE}_p,\mathrm{READ}_p : \ell(p)\neq\bot\}\notag\\
+&\quad\cup\{\mathrm{COH}_{p,q} : \ell(p)\neq\bot,\,\ell(q)\neq\bot,\,p<q\},
+\end{align}
+where \(O_\ell=\{\ell(p):\ell(p)\neq\bot\}\) denotes occupied slots. Requests respect explicit page ownership. Specifically, \(\mathrm{CREATE}_p\) allocates an absent page to an empty slot, \(\mathrm{RELEASE}_p\) discards an active page to \(\bot\), and \(\mathrm{READ}_p\) or \(\mathrm{COH}_{p,q}\) requires every addressed page to occupy a slot in \(\mathrm{F}\) after the step.
+
+For \(\mathrm{IDLE}\), \(\mathrm{READ}_p\), and \(\mathrm{COH}_{p,q}\), the controller selects \(\mathrm{STAY}\) (when target pages already lie in \(\mathrm{F}\)) or a pairwise slot transposition \((i,j)\) defining a primitive \(\kappa\in\{\mathrm{FF},\mathrm{FP},\mathrm{PC},\mathrm{FC}\}\). Intra-tier \(\mathrm{PP}\) and \(\mathrm{CC}\) swaps leave all tier properties unchanged and are omitted as redundant. Each tier-pair transition obeys explicit physical decoder-channel demands \(d_{\mathrm{dec}}(\kappa)\) and error-budget quanta \(u_{\mathrm{err}}(\kappa)\). Fast--Fast (\(\mathrm{FF}\)) swaps execute intra-zone transversal or routing permutations within \(d_1=3\), requiring \(d_{\mathrm{dec}}(\mathrm{FF})=0\) cross-tier decoder channels and \(u_{\mathrm{err}}(\mathrm{FF})=0\) quanta. Fast--Protected (\(\mathrm{FP}\)) transfers perform lattice-surgery code growth or contraction between \(d_1=3\) and \(d_2\), consuming \(d_{\mathrm{dec}}(\mathrm{FP})=1\) MWPM decoder channel and \(u_{\mathrm{err}}(\mathrm{FP})=1\) base error quantum. Protected--Cold (\(\mathrm{PC}\)) operations carry out archival syndrome-refresh transfers between \(\mathrm{P}\) and \(\mathrm{C}\), requiring \(d_{\mathrm{dec}}(\mathrm{PC})=1\) channel and \(u_{\mathrm{err}}(\mathrm{PC})=1\) base quantum. Under Restricted Compute-Zone Decoding (\(D_{\max}=1\)), the single decoder channel is reserved exclusively for compute-zone \(\mathrm{FP}\) promotion and \(\mathrm{PC}\) is disabled, whereas under Full-Tier Decoding (\(D_{\max}=2\)), \(\mathrm{PC}\) is enabled. Finally, Fast--Cold (\(\mathrm{FC}\)) transitions implement direct teleportation and code-switching between \(d_1=3\) and \(\mathrm{C}\) bypassing \(\mathrm{P}\), requiring \(d_{\mathrm{dec}}(\mathrm{FC})=2\) concurrent decoder channels and \(u_{\mathrm{err}}(\mathrm{FC})=2\) base error quanta. Consequently, \(\mathrm{FC}\) is blocked whenever \(D_{\max}=1\) and enabled whenever \(D_{\max}=2\). Moving a high-protection page across tiers adds \(+1\) verification error quantum to account for stricter syndrome validation.
+
+\subsection{QEC-Calibrated Costs and Causal Minimax Bellman Objective}
+From Stim and PyMatching measurements at physical noise \(p\) and distances \((d_1,d_2)\), define the decoder latency ratio \(\rho_{\mathrm{dec}}=\widehat{\tau}_{\mathrm{dec}}(d_2,p)/\widehat{\tau}_{\mathrm{dec}}(d_1,p)\) and active qubit counts \(q_F=17\), \(q_P=2d_2^2-1\). Normalized residency and migration costs in Equation~\eqref{eq:qeccosts} are anchored directly to these QEC observables:
+\begin{align}\label{eq:qeccosts}
+c_{\mathrm{res}}(\mathrm{F}) &= 3.0 + 500\,\widehat{p}_L(d_1,p),\notag\\
+c_{\mathrm{res}}(\mathrm{P}) &= \frac{q_P}{50} + 500\,\widehat{p}_L(d_2,p),\notag\\
+c_{\mathrm{res}}(\mathrm{C}) &= 0.25 + 500\,\widehat{p}_L(d_2,p),
+\end{align}
+with move costs \(c_{\mathrm{mv}}(\mathrm{FF})=0.05\), \(c_{\mathrm{mv}}(\mathrm{FP})=0.10\,\rho_{\mathrm{dec}}\), \(c_{\mathrm{mv}}(\mathrm{PC})=0.50\,(q_P/49)\), and \(c_{\mathrm{mv}}(\mathrm{FC})=1.50\,(1+0.10\,\rho_{\mathrm{dec}})\). High-protection pages incur calibrated residency additions outside Fast storage: \(\Delta c_H(\mathrm{P})=0.80+200\,\widehat{p}_L(d_2,p)\) and \(\Delta c_H(\mathrm{C})=2.50+400\,\widehat{p}_L(d_2,p)\). Creation and release carry fixed admission overhead \(0.20\) and \(0.10\). Stage cost \(c(\ell,e,a)\) sums \(c_{\mathrm{mv}}(a)\) and the post-action residency charges across all active pages.
+
+Over a finite horizon \(H\) with terminal cost \(V_H(\ell,b)=0\), the causal minimax Bellman recursion evaluates
+\begin{equation}\label{eq:bellman}
+\begin{aligned}
+V_t(\ell,b) = \max_{e\in\mathcal{E}(\ell)}\;\min_{a\in\mathcal{A}_b(\ell,e)}
+\bigl[c(\ell,e,a)&\\
++\,V_{t+1}\bigl(T(\ell,e,a),\,b&-u_{\mathrm{err}}(\ell,e,a)\bigr)\bigr],
+\end{aligned}
+\end{equation}
+where \(\mathcal{A}_b(\ell,e)\) contains admissible actions satisfying \(d_{\mathrm{dec}}(a)\le D_{\max}\) and \(u_{\mathrm{err}}(\ell,e,a)\le b\), with \(+\infty\) marking infeasible continuations. Because \(e_t\) is observed prior to choosing \(a_t\), the \(\max_e\min_a\) quantifier ordering is strictly causal.
+
+\section{Symmetry-Respecting Exact Reduction}\label{sec:symmetry}
+
+\subsection{Equivariant Bellman Theorem}
+Consider a finite group \(G\) acting on placements \(\ell\), budgets \(b\) (trivially), requests \(e\), and actions \(a\). An automorphism \(g\in G\) is lawful if for every state \(x=(\ell,b)\), request \(e\in\mathcal{E}(\ell)\), and admissible action \(a\in\mathcal{A}_b(\ell,e)\): (1) \(\mathcal{E}(g\ell)=g\mathcal{E}(\ell)\); (2) \(\mathcal{A}_b(g\ell,ge)=g\mathcal{A}_b(\ell,e)\); and (3) transition, cost, and error consumption satisfy equivariance:
+\begin{align}\label{eq:equiv}
+T(g\ell,ge,ga)&=gT(\ell,e,a),\qquad
+c(g\ell,ge,ga)=c(\ell,e,a),\notag\\
+u_{\mathrm{err}}(g\ell,ge,ga)&=u_{\mathrm{err}}(\ell,e,a).
+\end{align}
+
+\begin{theorem}[Exact quotient for causal minimax paging]\label{thm:orbit}
+Suppose \(G\) acts bijectively on request envelopes and admissible action sets while satisfying Equation~\eqref{eq:equiv} for every reachable state \((\ell,b)\). If terminal costs are \(G\)-invariant, then \(V_t(g\ell,b)=V_t(\ell,b)\) for all stages \(t\in\{0,\dots,H\}\), all budgets \(b\), and all \(g\in G\). Moreover, evaluating Equation~\eqref{eq:bellman} over one canonical representative per state orbit and per stabilizer request orbit yields the exact minimax value, and an optimal concrete action can be lifted online for any observed request.
+\end{theorem}
+\begin{proof}
+At stage \(t=H\), invariance holds because \(V_H(g\ell,b)=0=V_H(\ell,b)\). Assume \(V_{t+1}(g\ell',b')=V_{t+1}(\ell',b')\) for all \((\ell',b')\) and \(g\in G\). For any \((\ell,b)\), \(e\in\mathcal{E}(\ell)\), and \(a\in\mathcal{A}_b(\ell,e)\), combining Equation~\eqref{eq:equiv} with the induction hypothesis yields Equation~\eqref{eq:proof_step}:
+\begin{align}\label{eq:proof_step}
+c(g\ell,ge,ga) &+ V_{t+1}\bigl(T(g\ell,ge,ga),\,b-u_{\mathrm{err}}(g\ell,ge,ga)\bigr)\notag\\
+&= c(\ell,e,a) + V_{t+1}\bigl(gT(\ell,e,a),\,b-u_{\mathrm{err}}(\ell,e,a)\bigr)\notag\\
+&= c(\ell,e,a) + V_{t+1}\bigl(T(\ell,e,a),\,b-u_{\mathrm{err}}(\ell,e,a)\bigr).
+\end{align}
+Because \(a\mapsto ga\) is a bijection between \(\mathcal{A}_b(\ell,e)\) and \(\mathcal{A}_b(g\ell,ge)\), the inner minimum agrees across \((\ell,e)\) and \((g\ell,ge)\), including \(+\infty\) sentinels when the feasible set is empty. Because \(e\mapsto ge\) is a bijection between \(\mathcal{E}(\ell)\) and \(\mathcal{E}(g\ell)\), the outer maximum agrees, proving \(V_t(g\ell,b)=V_t(\ell,b)\). Furthermore, under the stabilizer \(G_{\bar\ell}\) of a canonical representative \(\bar\ell\), all requests in one \(G_{\bar\ell}\)-orbit attain identical inner minima, so maximizing over request-orbit representatives equals maximizing over \(\mathcal{E}(\bar\ell)\). Finally, for any concrete state \(\ell\) and observed request \(e\), ranking all labeled actions \(a\in\mathcal{A}_b(\ell,e)\) using quotient continuation values \(V_{t+1}(q(T(\ell,e,a)),b-u_{\mathrm{err}})\) returns an exact minimax-optimal labeled action.
+\end{proof}
+
+\subsection{Typed Orbit Signatures, Monotonicity, and Blind Counterexample}
+When all \(N\) pages share identical cost and budget parameters (\(N_H=0\)), the full page-and-slot group \(G=\mathfrak{S}_N\times\mathfrak{S}_{S_F}\times\mathfrak{S}_{S_P}\times\mathfrak{S}_{S_C}\) is lawful, and orbit representatives reduce to tier occupation counts \((n_F,n_P,n_C)\). When \(N_H\ge 1\) high-protection pages carry distinct residency penalties and cross-tier verification charges, relabeling a high-protection page with a standard page violates Equation~\eqref{eq:equiv}. The lawful typed symmetry group restricts page permutations to within-class subgroups:
+\begin{equation}\label{eq:typedgroup}
+G' = \mathfrak{S}_{N_H}\times\mathfrak{S}_{N_L}\times\mathfrak{S}_{S_F}\times\mathfrak{S}_{S_P}\times\mathfrak{S}_{S_C},
+\end{equation}
+indexed completely by the canonical six-coordinate typed signature
+\begin{equation}\label{eq:typedsig}
+q(\ell) = \bigl((h_F,h_P,h_C),\,(l_F,l_P,l_C)\bigr),
+\end{equation}
+where \(h_\tau\) and \(l_\tau\) count high-protection and standard pages residing in tier \(\tau\in\{\mathrm{F},\mathrm{P},\mathrm{C}\}\).
+
+\begin{proposition}[Class-aware value preservation]\label{prop:typed}
+Under the heterogeneous two-class transition and QEC-calibrated cost model, the typed group \(G'\) in Equation~\eqref{eq:typedgroup} satisfies Equation~\eqref{eq:equiv} for all \(N, N_H, (m_F,m_P,m_C)\), and \(D_{\max}\in\{1,2\}\). Consequently, the quotient indexed by Equation~\eqref{eq:typedsig} preserves exact minimax Bellman values.
+\end{proposition}
+\begin{proof}
+Every element \(g\in G'\) maps high-protection pages to high-protection pages, standard pages to standard pages, and slots strictly within the same QEC tier \(\tau\). Therefore \(\Delta c_H\), tier residency \(c_{\mathrm{res}}(\tau)\), decoder demands \(d_{\mathrm{dec}}(\kappa)\), migration costs \(c_{\mathrm{mv}}(\kappa)\), and verification error quanta \(u_{\mathrm{err}}\) remain strictly invariant. Request envelopes in Equation~\eqref{eq:envelope} and post-action Fast-slot conditions transform bijectively, so Theorem~\ref{thm:orbit} applies directly. Furthermore, \(q(\ell_1)=q(\ell_2)\) implies orbit equivalence under \(G'\). Matching tier counts fix identical unallocated page counts \(N_H-\sum_\tau h_\tau\) and \(N_L-\sum_\tau l_\tau\) as well as identical free slot counts \(m_\tau-h_\tau-l_\tau\) in every tier \(\tau\). Pairing identically typed occupants per tier, pairing free slots per tier, and pairing unallocated pages per class therefore constructs a group element \(g\in G'\) satisfying \(g\ell_1=\ell_2\).
+\end{proof}
+
+\begin{proposition}[Monotonicity in available error budget]\label{prop:budget}
+For any fixed placement \(\ell\), stage \(t\), and decoder capacity \(D_{\max}\), the exact minimax value satisfies \(V_t(\ell,b+1)\le V_t(\ell,b)\) whenever \(0\le b < B_{\max}\), ordering \(+\infty\) as the least preferred value.
+\end{proposition}
+\begin{proof}
+Equality holds at \(t=H\). Assuming \(V_{t+1}(\ell',b'+1)\le V_{t+1}(\ell',b')\) for all \(\ell'\) and \(b'\), any action \(a\in\mathcal{A}_b(\ell,e)\) satisfies \(u_{\mathrm{err}}\le b < b+1\), hence \(\mathcal{A}_b(\ell,e)\subseteq\mathcal{A}_{b+1}(\ell,e)\). Moreover, successor budgets obey \((b+1)-u_{\mathrm{err}}=(b-u_{\mathrm{err}})+1\), so each shared action yields a continuation value at \(b+1\) no larger than at \(b\). Minimizing over a superset cannot raise the minimum, and maximizing over the shared envelope \(\mathcal{E}(\ell)\) preserves the inequality.
+\end{proof}
+
+Define the one-step robust Bellman operator \(\mathcal{T}\) mapping continuation table \(W(\ell,b)\) to \((\mathcal{T}W)(\ell,b)=\max_{e\in\mathcal{E}(\ell)}\min_{a\in\mathcal{A}_b(\ell,e)}[c(\ell,e,a)+W(T(\ell,e,a),b-u_{\mathrm{err}})]\).
+
+\begin{lemma}[Order preservation of the finite Bellman operator]\label{lem:bellmanmono}
+If two continuation tables satisfy \(W_1(\ell,b)\le W_2(\ell,b)\) pointwise over all \((\ell,b)\), then \((\mathcal{T}W_1)(\ell,b)\le (\mathcal{T}W_2)(\ell,b)\) pointwise under extended-real arithmetic.
+\end{lemma}
+\begin{proof}
+Adding identical stage cost \(c(\ell,e,a)\) preserves pointwise order for each admissible pair \((e,a)\). Taking the minimum over identical sets \(\mathcal{A}_b(\ell,e)\) preserves order (with \(+\infty\) returned identically if no finite continuation exists), and taking the maximum over \(\mathcal{E}(\ell)\) preserves order across all states.
+\end{proof}
+
+Algorithm~\ref{alg:quotient} summarizes the bottom-up typed-quotient Bellman solver and online action lifting used across all \(N=3..12\) scaling experiments. A protection-blind quotient merges states by \((n_F,n_P,n_C)=(h_F+l_F,h_P+l_P,h_C+l_C)\), violating Equation~\eqref{eq:equiv} whenever high-protection and standard pages have unequal residency or migration charges. For instance, in the three-page two-class model at \(H=1, b=0\) and \(\ell=(-1,-1,0)\), exact evaluation yields \(V^{\mathrm{full}}_0(\ell,0)=6.00\) whereas protection-blind evaluation yields \(\bar{V}_0((1,0,0),0)=4.45\).
+
+\begin{algorithm}[ht!]
+\caption{Typed-Orbit Quotient Bellman Solver and Action Lifting}\label{alg:quotient}
+\begin{algorithmic}[1]
+\Require Page counts \((N_H,N_L)\), tier capacities \((m_F,m_P,m_C)\), QEC parameters \((p,d_1,d_2,D_{\max})\), horizon \(H\), budget \(B_{\max}\)
+\State Enumerate canonical typed keys \(Q = \{((h_F,h_P,h_C),(l_F,l_P,l_C))\}\) via Equation~\eqref{eq:typedsig}
+\For{each key \(q\in Q\)}
+  \State Construct canonical placement \(\bar\ell=\mathrm{rep}(q)\)
+  \State Generate stabilizer-reduced request orbits \([e]\subseteq\mathcal{E}(\bar\ell)\) and slot-role-reduced actions
+  \State Cache transitions \((q_{\mathrm{next}}, c, u_{\mathrm{err}})\) per request orbit
+\EndFor
+\State Initialize \(V_H(q,b)\gets 0\) for all \(q\in Q\), \(b\in\{0,\dots,B_{\max}\}\)
+\For{\(t=H-1\) down to \(0\)}
+  \For{each \(q\in Q\) and \(b\in\{0,\dots,B_{\max}\}\)}
+    \State \(V_t(q,b)\gets \max_{[e]}\min_{a:\,u_{\mathrm{err}}\le b}\bigl[c + V_{t+1}(q_{\mathrm{next}}, b-u_{\mathrm{err}})\bigr]\)
+  \EndFor
+\EndFor
+\State Online lifting at \((\ell,b,e_t)\): minimize \(c(\ell,e_t,a)+V_{t+1}(q(T(\ell,e_t,a)),b-u_{\mathrm{err}})\) over all labeled \(a\in\mathcal{A}_b(\ell,e_t)\)
+\end{algorithmic}
+\end{algorithm}
+
+\section{Physical QEC Calibration and Experimental Design}\label{sec:expdesign}
+
+\subsection{Stim and PyMatching Surface-Code Calibration}
+To ground tier costs and error budgets in real stabilizer-circuit physics, circuit-level rotated surface-code \(Z\)-memory simulations (\texttt{surface\_code:rotated\_memory\_z}, rounds \(r=d\)) are executed locally using Stim~1.16.0 \cite{stim21} and PyMatching~2.4.0 \cite{pymatching25}. Calibration spans distances \(d\in\{3,5,7\}\) and physical depolarizing probabilities \(p\in\{0.001,0.003,0.005\}\). Noise is applied identically to Clifford gates, resets, measurements, and pre-round idling data qubits at rate \(p\). Each \((d,p)\) configuration executes \(300{,}000\) independent shots (\(2.7\times 10^6\) total shots), measuring epoch logical failure probability \(\widehat{P}_L(d,p)\) and per-cycle logical error rate \(\widehat{p}_L(d,p)=1-(1-\widehat{P}_L(d,p))^{1/d}\) with Wilson \(95\%\) confidence intervals. Each run also records active physical qubit count \(2d^2-1\) and median MWPM CPU decoding latency \(\widehat{\tau}_{\mathrm{dec}}(d,p)\) over seven timed \(50{,}000\)-shot \texttt{decode\_batch} repetitions after warmup.
+
+\begin{table*}[ht!]
+\caption{Stim and PyMatching Rotated Surface-Code Calibration (\(300{,}000\) Shots per Point)}
+\label{tab:qec}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{ccccrrrrr}
+\toprule
+\(d\) & Qubits & Det. & \(p\) & Errors & Epoch \(\widehat{P}_L(d,p)\) & Cycle \(\widehat{p}_L(d,p)\) [95\% CI] & MWPM \(\mu\mathrm{s}\)/shot [IQR] & \(\mu\mathrm{s}\)/cyc \\
+\midrule
+3 & 17 & 24 & 0.001 & 223 & 0.000743 & \(2.48\times 10^{-4}\ [2.17, 2.83]\times 10^{-4}\) & 0.224 [0.219, 0.253] & 0.075 \\
+3 & 17 & 24 & 0.003 & 1,906 & 0.006353 & \(2.12\times 10^{-3}\ [2.03, 2.22]\times 10^{-3}\) & 0.922 [0.668, 0.935] & 0.307 \\
+3 & 17 & 24 & 0.005 & 5,110 & 0.017033 & \(5.71\times 10^{-3}\ [5.56, 5.87]\times 10^{-3}\) & 1.077 [0.959, 1.305] & 0.359 \\
+5 & 49 & 120 & 0.001 & 31 & 0.000103 & \(2.07\times 10^{-5}\ [1.46, 2.93]\times 10^{-5}\) & 2.321 [2.290, 2.331] & 0.464 \\
+5 & 49 & 120 & 0.003 & 997 & 0.003323 & \(6.66\times 10^{-4}\ [6.26, 7.08]\times 10^{-4}\) & 6.572 [6.385, 6.590] & 1.314 \\
+5 & 49 & 120 & 0.005 & 4,220 & 0.014067 & \(2.83\times 10^{-3}\ [2.75, 2.92]\times 10^{-3}\) & 10.128 [9.789, 10.166] & 2.026 \\
+7 & 97 & 336 & 0.001 & 6 & 0.000020 & \(2.86\times 10^{-6}\ [1.31, 6.23]\times 10^{-6}\) & 5.619 [5.451, 6.235] & 0.803 \\
+7 & 97 & 336 & 0.003 & 422 & 0.001407 & \(2.01\times 10^{-4}\ [1.83, 2.21]\times 10^{-4}\) & 17.116 [16.337, 17.649] & 2.445 \\
+7 & 97 & 336 & 0.005 & 2,939 & 0.009797 & \(1.41\times 10^{-3}\ [1.36, 1.46]\times 10^{-3}\) & 27.150 [25.410, 29.453] & 3.879 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+As summarized in Table~\ref{tab:qec} and Figure~\ref{fig:qec}, below the rotated surface-code threshold, increasing distance from \(d_1=3\) to \(d_2=7\) strongly suppresses per-cycle logical error rate. Suppression reaches \(86.7\times\) at \(p=0.001\) (\(2.48\times 10^{-4}\to 2.86\times 10^{-6}\)), \(10.6\times\) at \(p=0.003\) (\(2.12\times 10^{-3}\to 2.01\times 10^{-4}\)), and \(4.1\times\) at \(p=0.005\). Simultaneously, active physical qubit overhead grows from \(17\) to \(49\) and \(97\) qubits per page, while MWPM CPU decoding latency climbs by \(25.1\times\), \(18.6\times\), and \(25.2\times\), respectively. This opposing scaling motivates multi-tier quantum memory paging rather than placing all logical pages uniformly at \(d=7\).
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig2.pdf}
+\caption{Stim and PyMatching rotated surface-code calibration across distances \(d\in\{3,5,7\}\) and circuit depolarizing noise \(p\in\{0.001,0.003,0.005\}\) (\(300{,}000\) shots per point). Panel~(a) plots per-cycle logical error rate \(\widehat{p}_L(d,p)\) with Wilson \(95\%\) confidence bars. Panel~(b) plots median PyMatching Sparse Blossom MWPM CPU decoding latency per shot (Q1--Q3 interquartile bars) against active physical qubits \(2d^2-1\).}
+\label{fig:qec}
+\end{figure*}
+
+\subsection{Scaling, Negative-Control, and Lifecycle Protocols}
+All controller benchmarks execute in Python on a single host CPU without QPU submissions. Exhaustive comparisons cover \(N\in\{3,4,5,6\}\) with slot capacities \((2,1,1)\), \((2,1,1)\), \((2,2,1)\), and \((3,2,1)\), using \(N_H=1\) high-protection page (\(H=2, B_{\max}=4\), baseline \(p=0.003, d_2=5, D_{\max}=1\)). Exact full-state DP, typed-orbit quotient DP, and protection-blind DP are evaluated across all \((t,\ell,b)\) tuples. Runs record value agreement within \(10^{-7}\) (matching \(+\infty\) sentinels), mismatch counts, evaluated action edges, and median CPU solve times across five repeated runs. For \(N\in\{8,10,12\}\) with capacities \((3,3,2)\), \((4,3,3)\), and \((4,4,4)\), exact combinatorial full-state counts are contrasted with executed typed-orbit quotient DP solve times across seven repeats.
+
+In addition, multi-horizon mismatch checks cover \(N\in\{3,4,5\}\) over \(H\in\{1,2,3,4\}\). QEC regime sweeps compare \(p\in\{0.001,0.003,0.005\}\), \(d_2\in\{5,7\}\), and \(D_{\max}\in\{1,2\}\) on \(N=5, (2,2,1)\) at \(H=3, B_{\max}=6\). Decoder-saturation sweeps also measure viable orbit percentages across \(N\in\{3,4,5,6\}\) and \(b\in\{0,\dots,6\}\). To test online memory management on structured quantum algorithms, closed-loop trace simulations evaluate three Stim-derived circuit workloads: Quantum Fourier Transform (QFT), \(p=2\) MaxCut Quantum Approximate Optimization Algorithm (QAOA), and two-round Magic-State Distillation (MSD). Those workloads span \(N\in\{6,8,10,12\}\) with tier capacities \((3,2,1)\), \((3,3,2)\), \((4,3,3)\), and \((4,4,4)\), \(N_H=1\), and baseline QEC parameters \((p=0.003, d_1=3, d_2=5)\). Under receding minimax horizon \(H=4, B_{\max}=12\) and trace error budget \(96\) quanta, four controllers are compared across both \(D_{\max}=1\) and \(D_{\max}=2\) (\(96\) total runs). The controllers are typed-quotient minimax DP, protection-blind quotient DP, myopic one-step greedy selection, and least-recently-used (LRU) tier management. Staged two-page coherent access additionally verifies \(199{,}905/199{,}905\) exact value parity at \(N=6, H=2, B_{\max}=4\). Finally, the three-page baseline benchmark checks \(7{,}300\) homogeneous comparisons (\(H=1..5\)), \(5{,}110\) two-class comparisons (\(H=1..4\)), and 21-repeat CPU timings. That suite also tests \(781\) legal lifecycle histories comparing exact DP, viability-shielded selection, and unshielded greedy selection. Because the \(781\) lifecycle traces share request prefixes, they represent a deterministic exhaustive trace suite rather than independent Bernoulli trials.
+
+\section{Results: Scaling, Negative Controls, and QEC Trade-Offs}\label{sec:results}
+
+\subsection{Exactness Verification and Scaling to Twelve Logical Pages}
+Across all four exhaustively verified problem sizes \(N\in\{3,4,5,6\}\), Algorithm~\ref{alg:quotient} matches the unreduced full-state Bellman reference on \(100\%\) of state--budget--stage tuples with maximum finite discrepancy \(0.0\). Verified counts span \(1{,}095/1{,}095\) at \(N=3\), \(3{,}135/3{,}135\) at \(N=4\), \(23{,}190/23{,}190\) at \(N=5\), and \(199{,}905/199{,}905\) at \(N=6\). As reported in Table~\ref{tab:scaling} and visualized in Figure~\ref{fig:scaling}, state-space compression grows exponentially with \(N\) because partial injections scale factorially while typed orbit counts grow polynomially in tier capacities.
+
+\begin{table*}[ht!]
+\caption{Exactness Parity, Combinatorial Compression, and Executed CPU Solve-Time Scaling (\(N=3..12\), \(H=2, B_{\max}=4\))}
+\label{tab:scaling}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{rcrrrrrrr}
+\toprule
+\(N\) & Caps & \(N_{\mathrm{label}}\) & \(N_Q\) & Ratio & Full DP (ms) & Typed DP (ms) [IQR] & Speedup & Parity \\
+\midrule
+3 & \((2,1,1)\) & 73 & 25 & \(2.92\times\) & 11.35 & 8.39 [8.27, 8.69] & \(1.35\times\) & 1,095 / 1,095 \\
+4 & \((2,1,1)\) & 209 & 31 & \(6.74\times\) & 38.82 & 6.13 [5.85, 6.13] & \(6.33\times\) & 3,135 / 3,135 \\
+5 & \((2,2,1)\) & 1,546 & 50 & \(30.92\times\) & 729.97 & 14.04 [12.10, 23.14] & \(51.99\times\) & 23,190 / 23,190 \\
+6 & \((3,2,1)\) & 13,327 & 69 & \(193.14\times\) & 11,961.97 & 23.79 [23.33, 39.49] & \(502.79\times\) & 199,905 / 199,905 \\
+8 & \((3,3,2)\) & 1,441,729 & 151 & \(9{,}547.87\times\) & Intractable & 99.33 [91.52, 105.08] & -- & Theorem~\ref{thm:orbit} \\
+10 & \((4,3,3)\) & 234,662,231 & 263 & \(892{,}251.83\times\) & Intractable & 196.12 [191.49, 238.95] & -- & Theorem~\ref{thm:orbit} \\
+12 & \((4,4,4)\) & 53,334,454,417 & 424 & \(125{,}788{,}807.59\times\) & Intractable & 459.27 [343.66, 498.37] & -- & Theorem~\ref{thm:orbit} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig3.pdf}
+\caption{Combinatorial state-space compression and host CPU Bellman solve-time scaling across \(N=3..12\) logical pages (\(H=2, B_{\max}=4\)). Panel~(a) contrasts full labeled placements \(N_{\mathrm{label}}\) against lawful typed orbits and unsafe blind orbits on a logarithmic axis. Panel~(b) shows median wall-clock CPU solve times for full-state DP (\(N=3..6\)) versus executed typed-quotient DP (\(N=3..12\), IQR bars), marking the \(N\ge 8\) regime where full-state DP becomes combinatorially intractable locally.}
+\label{fig:scaling}
+\end{figure*}
+
+In wall-clock CPU execution, full-state DP grows from \(11.35~\mathrm{ms}\) at \(N=3\) to \(729.97~\mathrm{ms}\) at \(N=5\) and \(11{,}961.97~\mathrm{ms}\) at \(N=6\) (\(2{,}927{,}279\) evaluated action edges). Typed-quotient DP solves \(N=6\) in \(23.79~\mathrm{ms}\) (\(7{,}600\) edges), achieving a \(502.79\times\) measured speedup. Beyond \(N=6\), full-state DP exceeds practical local CPU enumeration (\(1.44\times 10^6\) to \(5.33\times 10^{10}\) placements). By contrast, typed-quotient DP solves \(N=8\) in \(99.33~\mathrm{ms}\), \(N=10\) in \(196.12~\mathrm{ms}\), and \(N=12\) (\(424\) typed orbits, \(49{,}312\) edges) in \(459.27~\mathrm{ms}\). Three-page baseline records confirm consistent speedups under the non-batched recursive implementation at \(H=3\): \(64.20\) to \(11.28~\mathrm{ms}\) homogeneous (\(5.69\times\) ratio of medians across 21 repeats) and \(58.54\) to \(22.32~\mathrm{ms}\) two-class (\(2.62\times\)).
+
+\subsection{Protection-Blind Negative Control Failures}
+Falsifying protection-blind compression reveals systematic Bellman errors across every tested scale and horizon. As illustrated in Figure~\ref{fig:blind}, the protection-blind quotient fails on \(156/1{,}095\) (\(14.25\%\)) comparisons at \(N=3\) and \(340/3{,}135\) (\(10.85\%\)) at \(N=4\). Error counts reach \(858/23{,}190\) (\(3.70\%\)) at \(N=5\) and \(10{,}186/199{,}905\) (\(5.10\%\)) at \(N=6\) under \(H=2\). Across planning horizons \(H=1..4\), mismatches grow monotonically with \(H\), rising from \(71\) to \(320\) at \(N=3\), \(187\) to \(388\) at \(N=4\), and \(454\) to \(938\) at \(N=5\). That trend matches the three-page baseline pattern of \(42, 77, 108, 116\) errors (\(343/5{,}110\) total) alongside \(7{,}300/7{,}300\) homogeneous and \(5{,}110/5{,}110\) typed exact matches. Because a single misclassified cost or budget decrement alters continuation feasibility across horizons, protection-blind state compression is mathematically unsound whenever page classes differ.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig4.pdf}
+\caption{Protection-blind negative control Bellman mismatches across page counts and planning horizons. Panel~(a) reports mismatch counts for the QEC-calibrated two-class model across \(N\in\{3,4,5\}\) and \(H\in\{1,2,3,4\}\), with an annotation for \(N=6, H=2\) (\(10{,}186\) errors). Panel~(b) contrasts protection-blind failures (\(343\) total) against zero typed-quotient errors in the three-page baseline benchmark across \(H=1..4\), illustrating the \(H=1, b=0\) counterexample (\(6.00\neq 4.45\)).}
+\label{fig:blind}
+\end{figure*}
+
+\subsection{QEC Noise Regimes, Code Distance Trade-Offs, and FC/PC Unlock}
+Evaluating the QEC-calibrated controller across physical noise \(p\in\{0.001,0.003,0.005\}\), protected code distance \(d_2\in\{5,7\}\), and decoder regimes \(D_{\max}\in\{1,2\}\) demonstrates how Stim/PyMatching parameters drive paging costs and viability. As shown in Table~\ref{tab:regimes} and Figure~\ref{fig:regimes}(a), raising physical noise \(p\) from \(0.001\) to \(0.005\) increases optimal worst-case cost from the empty state \(V_0(\ell_{\bot},b=4)\) from \(14.40\) to \(26.43\) because higher \(\widehat{p}_L(3,p)\) penalizes active Fast residency. Selecting \(d_2=7\) at \(p=0.003\) reduces Protected per-cycle logical error by \(3.3\times\) relative to \(d_2=5\), but raises optimal minimax cost from \(17.79\) to \(20.20\) because \(\widehat{\tau}_{\mathrm{dec}}(7,0.003)\) increases migration and qubit residency weights.
+
+\begin{table*}[ht!]
+\caption{QEC Regime Sweep for \(N=5\), \((2,2,1)\), \(H=3\): Costs, Error Caps, and Viable Orbits Across \(p, d_2, D_{\max}\)}
+\label{tab:regimes}
+\centering\footnotesize
+\begin{tabular}{ccccrrrrrrr}
+\toprule
+\(p\) & \(d_2\) & \(D_{\max}\) & FC/PC & \(c_{\mathrm{res}}(\mathrm{F})\) & \(c_{\mathrm{res}}(\mathrm{P})\) & \(c_{\mathrm{mv}}(\mathrm{FP})\) & \(V_0(\ell_\bot, b=0)\) & \(V_0(\ell_\bot, b=4)\) & Cap \(4\,\varepsilon_0\) & Viable Orbits (\(b=4\)) \\
+\midrule
+0.001 & 5 & 1 & Off & 3.1239 & 0.9903 & 1.0387 & 18.0139 & 14.3992 & 0.002973 & 5 / 50 (10.0\%) \\
+0.001 & 5 & 2 & On & 3.1239 & 0.9903 & 1.0387 & 18.0139 & 14.3992 & 0.002973 & 7 / 50 (14.0\%) \\
+0.003 & 5 & 1 & Off & 4.0611 & 1.3128 & 0.7131 & 23.1514 & 17.7882 & 0.025413 & 5 / 50 (10.0\%) \\
+0.003 & 5 & 2 & On & 4.0611 & 1.3128 & 0.7131 & 23.1514 & 17.7882 & 0.025413 & 7 / 50 (14.0\%) \\
+0.005 & 5 & 1 & Off & 5.8552 & 2.3946 & 0.9400 & 33.6365 & 26.4266 & 0.068133 & 5 / 50 (10.0\%) \\
+0.005 & 5 & 2 & On & 5.8552 & 2.3946 & 0.9400 & 33.6365 & 26.4266 & 0.068133 & 7 / 50 (14.0\%) \\
+0.003 & 7 & 1 & Off & 4.0611 & 2.0405 & 1.8572 & 23.7862 & 20.2019 & 0.025413 & 5 / 50 (10.0\%) \\
+0.003 & 7 & 2 & On & 4.0611 & 2.0405 & 1.8572 & 23.7862 & 20.2019 & 0.025413 & 7 / 50 (14.0\%) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig5.pdf}
+\caption{QEC noise regime trade-offs and Cold-tier transition unlock for \(N=5, (2,2,1), H=3\). Panel~(a) plots optimal minimax cost from the empty state \(V_0(\ell_\bot,b)\) versus error-budget quanta \(b\) across physical noise \(p\) and protected distance \(d_2\in\{5,7\}\). Panel~(b) compares viable typed orbits under restricted decoding (\(D_{\max}=1\), Fast--Cold and Protected--Cold blocked) versus dual-channel decoding (\(D_{\max}=2\), Fast--Cold and Protected--Cold unlocked), showing a \(40\%\) gain in viable orbit classes once \(b\ge 3\).}
+\label{fig:regimes}
+\end{figure*}
+
+As shown in Figure~\ref{fig:regimes}(b), explicitly unlocking \(\mathrm{FC}\) and \(\mathrm{PC}\) under \(D_{\max}=2\) resolves Cold-tier placement deadlocks. Under \(D_{\max}=1\), states placing an active page in Cold cannot promote that page before a \(\mathrm{READ}\) or \(\mathrm{COH}\) request strikes, saturating viable orbits at \(5/50\) even when large error budgets are available. Under \(D_{\max}=2\), once \(b\ge 3\) covers the \(\mathrm{FC}\) error quantum plus high-protection verification, viable orbit classes expand by \(40\%\) (from \(5/50\) to \(7/50\)).
+
+\subsection{Lifecycle Viability and Decoder-Capacity Saturation}
+The evaluations in Figure~\ref{fig:viability} connect online policy safety to multi-scale decoder saturation. In Figure~\ref{fig:viability}(a), across all \(781\) legal three-page lifecycle histories, exact minimax DP and the viability shield both complete \(781/781\) (\(100\%\)) traces with identical conditional mean cost \(24.340781\). By contrast, unshielded greedy selection completes \(772/781\) (\(98.85\%\)), failing on nine histories after prematurely exhausting the error budget. The lower conditional greedy mean (\(24.195855\)) excludes those nine failed histories from the conditional denominator and does not represent lower operational cost. In Figure~\ref{fig:viability}(b), across \(N\in\{3,4,5,6\}\) at \(H=3, p=0.003\), dual-channel decoding (\(D_{\max}=2\)) substantially expands viable orbit fractions. Viability rises from \(48.0\%\) to \(68.0\%\) (\(12\to 17\) of \(25\) orbits) at \(N=3, b=6\), and from \(16.13\%\) to \(22.58\%\) at \(N=4, b\ge 3\). Viable orbits also climb from \(14.49\%\) to \(21.74\%\) (\(10\to 15\) of \(69\) orbits, a \(50\%\) relative increase) at \(N=6, b\ge 3\).
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig6.pdf}
+\caption{Lifecycle viability and decoder-capacity saturation. Panel~(a) compares completion rates across \(781\) legal three-page lifecycle histories for exact DP (\(781/781\)), viability shield (\(781/781\)), and greedy selection (\(772/781\), nine budget-exhaustion failures). Panel~(b) tracks viable typed-orbit percentages across error budgets \(b\in\{0..6\}\) for \(N\in\{3,5,6\}\) under \(D_{\max}=1\) (dashed, Fast--Cold and Protected--Cold blocked) versus \(D_{\max}=2\) (solid, unlocked).}
+\label{fig:viability}
+\end{figure*}
+
+\subsection{Quantum Circuit Workload Traces (\(N=6..12\))}
+Evaluating the four controllers across Stim-generated QFT, QAOA, and MSD traces exposes a sharp operational separation between restricted (\(D_{\max}=1\)) and full-tier (\(D_{\max}=2\)) decoding, summarized in Table~\ref{tab:workloads} and Figure~\ref{fig:workloads}. Under \(D_{\max}=1\), QFT and QAOA begin with all \(N\) logical pages occupying Fast, Protected, and Cold slots. Because \(\mathrm{FC}\) and \(\mathrm{PC}\) recalls are blocked, every controller deadlocks upon the first \(\mathrm{COH}\) request referencing a Cold-resident page (\(0/4\) completions across \(N=6..12\)). On MSD, ancillae are created dynamically into free Fast/Protected slots. Under restricted decoding, typed minimax DP and blind quotient DP complete only \(N=8\) (\(1/4\) scales, realized trace cost \(257.70\) and \(248.24\), within the minimax window bound \(30.36\)). On this single trace, the blind quotient picks a non-minimax path that happens to be locally cheaper. Both controllers deadlock at step \(22\) (\(N=6\)) or step \(9\) (\(N=10,12\)), whereas greedy selection fails all four scales at step \(3\text{--}4\). Although LRU completes \(4/4\) MSD runs under \(D_{\max}=1\) by avoiding Cold placement, every LRU trajectory violates the finite-horizon minimax window bound (\(46.13 > 35.92\) at \(N=6\) and \(50.39 > 29.68\) at \(N=10,12\)). Those runs also incur \(36.7\%\text{--}71.7\%\) higher total cost than \(D_{\max}=2\) typed control.
+
+\begin{table*}[ht!]
+\caption{Closed-Loop Circuit Workload Trace Performance Across QFT, QAOA, and MSD (\(N=6..12\), \(p=0.003, d_2=5\); ``DL'' denotes Cold-tier infeasibility deadlock)}
+\label{tab:workloads}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{clrrrrrrl}
+\toprule
+\(D_{\max}\) & Controller & Comp. & Bound OK & Step Cost & Total Cost & Quanta & MWPM (\(\mu\mathrm{s}\)) & MSD Cost (\(N=6/8/10/12\)) \\
+\midrule
+1 & QPAGE Typed Minimax & 1/12 & 1/1 & 8.0531 & 257.7006 & 24.00 & 199.72 & DL / 257.70 / DL / DL \\
+1 & Blind Quotient & 1/12 & 1/1 & 7.7574 & 248.2356 & 22.00 & 218.91 & DL / 248.24 / DL / DL \\
+1 & Greedy Myopic & 0/12 & 0/0 & -- & -- & -- & -- & DL / DL / DL / DL \\
+1 & LRU Tier Mgr & 4/12 & 0/4 & 12.5397 & 471.6319 & 8.00 & 95.85 & 352.22 / 352.22 / 591.04 / 591.04 \\
+\midrule
+2 & QPAGE Typed Minimax & 12/12 & 12/12 & 16.2988 & 772.6075 & 38.50 & 568.31 & 257.03 / 240.61 / 344.28 / 352.93 \\
+2 & Blind Quotient & 12/12 & 12/12 & 16.3491 & 774.5300 & 38.67 & 569.41 & 264.35 / 240.61 / 360.30 / 352.66 \\
+2 & Greedy Myopic & 12/12 & 12/12 & 16.3123 & 772.9617 & 38.50 & 569.74 & 264.35 / 241.41 / 348.53 / 344.82 \\
+2 & LRU Tier Mgr & 12/12 & 8/12 & 18.2883 & 859.2865 & 30.67 & 477.32 & 352.22 / 352.22 / 591.04 / 591.04 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig7.pdf}
+\caption{Stim-derived quantum circuit workload traces across QFT, QAOA, and Magic-State Distillation (\(N\in\{6,8,10,12\}\)). Panel~(a) contrasts trace completion out of \(12\) runs under restricted decoding (\(D_{\max}=1\), where QFT/QAOA deadlock \(0/4\) and LRU violates all four MSD minimax bounds) versus dual-channel decoding (\(D_{\max}=2\), \(12/12\) completion). Panel~(b) plots total realized MSD cost across \(N=6..12\) under \(D_{\max}=2\), showing \(27.0\%\text{--}41.8\%\) lower cost for typed minimax control relative to LRU while maintaining \(12/12\) minimax window compliance.}
+\label{fig:workloads}
+\end{figure*}
+
+Unlocking \(\mathrm{FC}\) and \(\mathrm{PC}\) transitions under \(D_{\max}=2\) raises completion to \(12/12\) (\(100\%\)) for all four controllers. Typed minimax control satisfies the finite-horizon minimax window bound on \(12/12\) traces and achieves the lowest overall mean completed cost (\(772.61\), mean step cost \(16.30\), \(568.31~\mu\mathrm{s}\) MWPM). That total outperforms greedy selection (\(772.96\)), blind quotient control (\(774.53\)), and LRU (\(859.29\), which still violates all four MSD minimax bounds). On QFT and QAOA, typed, blind, and greedy controllers tie exactly (\(348.04\) to \(1{,}052.24\) on QFT; \(671.02\) to \(2{,}079.11\) on QAOA) and consistently beat LRU (\(356.88\) to \(1{,}067.10\) and \(692.48\) to \(2{,}218.39\)). On MSD, typed minimax control saves \(27.0\%\text{--}41.8\%\) relative to LRU across \(N=6..12\) and beats blind control at \(N=6\) (\(257.03\) vs.\ \(264.35\)) and \(N=10\) (\(344.28\) vs.\ \(360.30\)). Greedy selection achieves slightly lower 42-step total cost at \(N=12\) (\(344.82\) vs.\ \(352.93\)) because the DP scheduler optimizes a four-step receding minimax window rather than the full 42-step sequence.
+
+\section{Scope, Validity Boundaries, and Quantum-Channel Certification}\label{sec:boundaries}
+
+Quantitative conclusions in this study hold within the mathematical and simulation boundaries summarized in Table~\ref{tab:boundaries}. A physical quantum page may remain entangled with an external reference register \(R\) inaccessible to the supervisory controller \cite{wootters82,nc10}. If an address-controlled migration branch leaves orthogonal environmental flags \(|e_0\rangle\) and \(|e_1\rangle\) for a coherent address \(|+\rangle\), tracing out the environment yields the reduced address state in Equation~\eqref{eq:dephase}:
+\begin{equation}\label{eq:dephase}
+\rho_A = \frac{1}{2}\begin{pmatrix}1 & \langle e_1|e_0\rangle \\ \langle e_0|e_1\rangle & 1\end{pmatrix},
+\end{equation}
+which suppresses off-diagonal interference \(\langle X\rangle=\mathrm{Re}\langle e_0|e_1\rangle\) even when computational-basis outputs appear accurate \cite{oi03,abbott20}. Consequently, Equation~\eqref{eq:dephase} implies that certifying a physical logical swap \(\mathcal{N}_a\) against an ideal unitary \(\mathcal{U}_a\) over arbitrary reference extensions requires bounding half-diamond distance \(\tfrac{1}{2}\|\mathcal{N}_a-\mathcal{U}_a\|_\diamond\le\varepsilon_a\), composing over \(k\) memoryless steps via \(\tfrac{1}{2}\|\mathcal{N}_k\cdots\mathcal{N}_1-\mathcal{U}_k\cdots\mathcal{U}_1\|_\diamond\le\sum_{j=1}^k\varepsilon_j\) \cite{lalire06,zhang26,koukou26,rlcontrol26}.
+
+\begin{table*}[ht!]
+\caption{Validity Boundaries: Established Mathematical and Simulation Scope Versus Excluded Claims}
+\label{tab:boundaries}
+\centering\footnotesize
+\begin{tabular}{p{.19\textwidth}p{.37\textwidth}p{.36\textwidth}}
+\toprule
+Object / Evidence & Established Within Present Scope & Excluded Extrapolation \\
+\midrule
+Stim + PyMatching calibration & Rotated surface-code depolarizing circuit rates and MWPM CPU latency for \(d\in\{3,5,7\}\) & Physical QPU hardware execution, crosstalk, leakage, or real-time FPGA controller latency \\
+Quotient theorem and parity & Exact Bellman invariance under Equation~\eqref{eq:equiv} verified on \(100\%\) of \(N=3..6\) states & Exactness under page-specific non-Markovian noise or non-exchangeable slot links \\
+\(N=8,10,12\) scaling solves & Executed typed-quotient Bellman DP up to \(424\) orbits in \(459.27~\mathrm{ms}\) CPU time & Unbounded asymptotic hardware throughput or online multi-QPU distributed scheduling \\
+\(\mathrm{FC}\) and \(\mathrm{PC}\) gating & Explicit decoder-channel rules (\(D_{\max}\in\{1,2\}\)) resolving Cold-tier viability saturation and \(D_{\max}=1\) QFT/QAOA deadlocks & Certified coherent lattice-surgery fidelity without whole-channel diamond-norm bounds \\
+Circuit workload traces & \(96\) closed-loop QFT, QAOA, and MSD traces (\(N=6..12\)) plus \(199{,}905/199{,}905\) staged \(\mathrm{COH}\) parity & Hardware execution of non-Clifford \(T\) factories or universal out-of-window optimality beyond \(H=4\) \\
+\(781\)-trace lifecycle suite & Deterministic exhaustive parity of exact DP and viability shield on shared-prefix strings & Independent identically distributed statistical significance or universal competitive-ratio dominance \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Five specific boundaries govern interpretation. (1) Stim simulations model circuit-level depolarizing noise rather than physical superconducting or neutral-atom hardware, omitting leakage and non-Markovian drift. (2) Full-state exhaustive DP verification is executed through \(N=6\) (\(199{,}905\) checks), whereas \(N\in\{8,10,12\}\) values follow Theorem~\ref{thm:orbit} and Proposition~\ref{prop:typed} without brute-force \(5.33\times 10^{10}\)-state enumeration. (3) CPU solve times reflect single-host Python solver latency and exclude QPU gate execution. (4) Single-step swap transitions require simultaneous two-page occupancy in \(\mathrm{F}\) for \(\mathrm{COH}_{p,q}\), making high-load multi-page states outside \(\mathrm{F}\) infeasible without multi-step pipelining. (5) Classical error-budget accounting \(b\,\varepsilon_0(p)\) does not replace experimental process-tomography or diamond-norm certification under coherent address control. Methodologically, complementary boundary studies on perturbed federated summary communication and failure boundaries of rigid dispersion priors \cite{tuan2026fedpuc,tuan2026retarded} similarly separate invariant-preserving abstractions from empirical extrapolation in distributed and operator-learning settings outside fault-tolerant memory paging.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Integrating stabilizer-circuit calibration from Stim and PyMatching directly into a finite-horizon minimax dynamic program grounds logical quantum paging in measurable physical qubit footprints, per-cycle logical error rates, and MWPM decoding overheads. Explicit decoder-channel constraints resolve both Fast--Cold and Protected--Cold transitions. Dual-channel decoding eliminates Cold-tier deadlocks across abstract viability sweeps (up to \(50\%\) orbit expansion) and \(96\) QFT, QAOA, and Magic-State Distillation circuit traces (\(1/12\to 12/12\) typed completion with \(27.0\%\text{--}41.8\%\) MSD cost reduction versus LRU). Under verified class-preserving group actions, typed-orbit reduction maintains \(100\%\) exact Bellman parity across \(N\in\{3,4,5,6\}\) (\(1{,}095\) to \(199{,}905\) checks, \(502.79\times\) speedup at \(N=6\)). The same solver scales executed optimal plans to \(N=12\) (\(5.33\times 10^{10}\) placements compressed to \(424\) orbits in \(459.27~\mathrm{ms}\)) and exposes up to \(10{,}186\) errors in protection-blind abstractions. Separating exact classical symmetry compression from whole-channel quantum certification provides an inspectable control baseline for future fault-tolerant memory schedulers.
+
+\section*{Data and Code Availability}
+Supporting data and code for this study are publicly available at \url{https://github.com/Thien-y1502/qpage-symmetry-qec-artifact}.
+
+\section*{Declarations}
+Authors' contributions: Nguyen Minh Tuan and Bui Phi Hung jointly contributed to conceptualization, mathematical analysis, stabilizer simulation engineering, validation, visualization, and manuscript preparation. Availability of data and materials: Supporting simulation scripts, calibration traces, and evaluation outputs are publicly available at \url{https://github.com/Thien-y1502/qpage-symmetry-qec-artifact}. Competing interests: The authors confirm no competing interests. Funding: Not applicable. Ethics approval and consent to participate: Not applicable. Acknowledgments: The authors thank the anonymous reviewers for constructive advice and helpful discussions.
+
+\begin{thebibliography}{99}
+
+\bibitem{naturememory24} S. Bravyi, A. W. Cross, J. M. Gambetta, D. Maslov, P. Rall, and T. J. Yoder, ``High-threshold and low-overhead fault-tolerant quantum memory,'' Nature, vol. 627, no. 8005, pp. 778--782, Mar. 2024, doi: 10.1038/s41586-024-07107-7.
+
+\bibitem{pattison25} C. A. Pattison, A. Krishna, and J. Preskill, ``Hierarchical memories: Simulating quantum LDPC codes with local gates,'' Quantum, vol. 9, Art. no. 1728, May 2025, doi: 10.22331/q-2025-05-05-1728.
+
+\bibitem{hetec25} S. Stein et al., ``HetEC: Architectures for Heterogeneous Quantum Error Correction Codes,'' in Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2, Rotterdam, Netherlands, Mar. 2025, pp. 515--528, doi: 10.1145/3676641.3716001.
+
+\bibitem{kim26} D. Kim, J. Seo, Y. Han, and Y. Kim, ``Constraint-optimal driven allocation for scalable quantum error correction decoder scheduling,'' Physical Review A, vol. 113, no. 4, Art. no. 042459, Apr. 2026, doi: 10.1103/1zc1-wpjp.
+
+\bibitem{delledonne25} C. Delle Donne et al., ``An operating system for executing applications on quantum network nodes,'' Nature, vol. 639, no. 8054, pp. 321--328, Mar. 2025, doi: 10.1038/s41586-025-08704-w.
+
+\bibitem{qos25} E. Giortamis, F. Romao, N. Tornow, and P. Bhatotia, ``QOS: Quantum operating system,'' in Proceedings of OSDI 2025, 2025, pp. 429--447. \url{https://www.usenix.org/conference/osdi25/presentation/giortamis}.
+
+\bibitem{maidens18} J. Maidens, A. Barrau, S. Bonnabel, and M. Arcak, ``Symmetry reduction for dynamic programming,'' Automatica, vol. 97, pp. 367--375, Nov. 2018, doi: 10.1016/j.automatica.2018.08.024.
+
+\bibitem{oi03} D. K. L. Oi, ``Interference of Quantum Channels,'' Physical Review Letters, vol. 91, no. 6, Art. no. 067902, Aug. 2003, doi: 10.1103/physrevlett.91.067902.
+
+\bibitem{abbott20} A. A. Abbott, J. Wechs, D. Horsman, M. Mhalla, and C. Branciard, ``Communication through coherent control of quantum channels,'' Quantum, vol. 4, Art. no. 333, Sep. 2020, doi: 10.22331/q-2020-09-24-333.
+
+\bibitem{qram25} S. Jaques and A. G. Rattew, ``QRAM: A Survey and Critique,'' Quantum, vol. 9, Art. no. 1922, Dec. 2025, doi: 10.22331/q-2025-12-02-1922.
+
+\bibitem{stim21} C. Gidney, ``Stim: a fast stabilizer circuit simulator,'' Quantum, vol. 5, Art. no. 497, Jul. 2021, doi: 10.22331/q-2021-07-06-497.
+
+\bibitem{pymatching25} O. Higgott and C. Gidney, ``Sparse Blossom: correcting a million errors per core second with minimum-weight matching,'' Quantum, vol. 9, Art. no. 1600, Jan. 2025, doi: 10.22331/q-2025-01-20-1600.
+
+\bibitem{li26} Z. Li et al., ``A cascaded random access quantum memory,'' Nature Physics, Sep. 2026, doi: 10.1038/s41567-026-03418-w.
+
+\bibitem{shen26} F. Shen et al., ``A bucket-brigade quantum random access memory,'' Nature Physics, vol. 22, no. 5, pp. 745--750, May 2026, doi: 10.1038/s41567-026-03218-2.
+
+\bibitem{qpanda26} T.-R. Zou et al., ``QPanda 3.0: A scalable and high performance compilation framework for large scale quantum programs,'' Quantum Review Letters, vol. 2, pp. 172--184, 2026, doi: 10.1016/j.qrl.2026.08.001.
+
+\bibitem{controllerdecoder26} Y. Kurman, L. Ella, N. Halay, O. Wertheim, and Y. Cohen, ``Controller-decoder system requirements derived by implementing Shor's algorithm with surface code,'' Quantum, vol. 10, Art. no. 2170, Jul. 2026, doi: 10.22331/q-2026-07-22-2170.
+
+\bibitem{clustering25} A. B. Ziad et al., ``Local clustering decoder as a fast and adaptive hardware decoder for the surface code,'' Nature Communications, vol. 16, no. 1, Art. no. 11048, Dec. 2025, doi: 10.1038/s41467-025-66773-x.
+
+\bibitem{lee26} C. Lee, T. Hur, and D. K. Park, ``Scalable neural decoders for practical real-time quantum error correction,'' npj Quantum Information, Oct. 2026, doi: 10.1038/s41534-026-01403-y.
+
+\bibitem{natrealtime26} L. Caune et al., ``Demonstrating real-time and low-latency quantum error correction with superconducting qubits,'' Nature Communications, vol. 17, no. 1, Art. no. 7383, Jun. 2026, doi: 10.1038/s41467-026-73331-6.
+
+\bibitem{yang26} Y. Yang, G. Zhang, and Y. Li, ``Planar fault-tolerant logical measurements with low qubit overhead,'' npj Quantum Information, vol. 12, no. 1, Art. no. 172, Jun. 2026, doi: 10.1038/s41534-026-01310-2.
+
+\bibitem{tuanpaging25} N. M. Tuan, C. V. Van, and N. H. Son, ``A Practical Evaluation of Paging Algorithm Smoothness: Trade-offs Between Competitiveness and Stability,'' in Proceedings of the 2025 10th International Conference on Cloud Computing and Internet of Things, Ho Chi Minh, Vietnam, Nov. 2025, pp. 53--60, doi: 10.1145/3785520.3785528.
+
+\bibitem{tuanpyswarms25} C. V. Van and N. M. Tuan, ``Optimizing Detection Tasks with PySwarms: Applications of Paging Algorithms,'' in Proceedings of the 2025 10th International Conference on Cloud Computing and Internet of Things, Ho Chi Minh, Vietnam, Nov. 2025, pp. 70--74, doi: 10.1145/3785520.3785530.
+
+\bibitem{tuanSG26} N. M. Tuan, P. Meesad, B. P. Hung, and M. Maliyaem, ``SLOT-GUARD-LRU: A Smoothing-Aware Page Replacement Policy for Heterogeneous Slot-Based Caches,'' Lecture Notes in Networks and Systems, pp. 88--98, 2026, doi: \url{10.1007/978-3-032-28048-0_9}.
+
+\bibitem{saldi25} N. Saldi, S. Sanjari, and S. Y\"{u}ksel, ``Quantum Markov Decision Processes: General Theory, Approximations, and Classes of Policies,'' SIAM Journal on Control and Optimization, vol. 63, no. 2, pp. 1156--1183, Apr. 2025, doi: 10.1137/24m1643864.
+
+\bibitem{bluvstein26} D. Bluvstein et al., ``A fault-tolerant neutral-atom architecture for universal quantum computation,'' Nature, vol. 649, no. 8095, pp. 39--46, Jan. 2026, doi: 10.1038/s41586-025-09848-5.
+
+\bibitem{google25} Google Quantum AI and Collaborators, ``Quantum error correction below the surface code threshold,'' Nature, vol. 638, no. 8052, pp. 920--926, Feb. 2025, doi: 10.1038/s41586-024-08449-y.
+
+\bibitem{butt26} F. Butt et al., ``Demonstration of measurement-free universal logical quantum computation,'' Nature Communications, vol. 17, no. 1, Art. no. 995, Jan. 2026, doi: 10.1038/s41467-026-68533-x.
+
+\bibitem{paletta26} L. Paletta, A. Leverrier, M. Mirrahimi, and C. Vuillot, ``High-performance local decoders for defect matching in 1D,'' npj Quantum Information, vol. 12, no. 1, Art. no. 136, May 2026, doi: 10.1038/s41534-026-01213-2.
+
+\bibitem{wootters82} W. K. Wootters and W. H. Zurek, ``A single quantum cannot be cloned,'' Nature, vol. 299, no. 5886, pp. 802--803, Oct. 1982, doi: 10.1038/299802a0.
+
+\bibitem{nc10} M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th Anniversary Edition. Cambridge, U.K.: Cambridge University Press, 2010.
+
+\bibitem{lalire06} M. Lalire, ``Relations among quantum processes: bisimilarity and congruence,'' Mathematical Structures in Computer Science, vol. 16, no. 3, pp. 407--428, Jun. 2006, doi: 10.1017/s096012950600524x.
+
+\bibitem{zhang26} B. Zhang et al., ``Logical qubits with erasure conversion using metastable neutral atoms,'' Nature Physics, vol. 22, no. 6, pp. 910--916, Jun. 2026, doi: 10.1038/s41567-026-03309-0.
+
+\bibitem{koukou26} N. Koukoulekidis, S. Wang, T. O'Leary, D. Bultrini, L. Cincio, and P. Czarnik, ``A framework of partial error correction for intermediate-scale quantum computers,'' npj Quantum Information, Jul. 2026, doi: 10.1038/s41534-026-01301-3.
+
+\bibitem{rlcontrol26} V. Sivak et al., ``Reinforcement learning control of quantum error correction,'' Nature, vol. 655, no. 8124, pp. 879--884, Jul. 2026, doi: 10.1038/s41586-026-10759-2.
+
+\bibitem{tuan2026fedpuc} N. M. Tuan and B. P. Hung, ``FedPUC: Support-Adaptive Perturbed Summary Communication for Model-Heterogeneous Federated Learning,'' 2026 10th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud) (I-SMAC), pp. 798--803, 2026, doi: 10.1109/i-smac70384.2026.11747489.
+
+\bibitem{tuan2026retarded} N. M. Tuan and B. P. Hung, ``Failure boundaries of a rigid wave prior in operator learning: a controlled study of retarded--dispersion attention,'' Machine Learning for Computational Science and Engineering, vol. 2, no. 2, p. 65, 2026, doi: 10.1007/s44379-026-00111-w.
+
+\end{thebibliography}
+
+\end{document}
